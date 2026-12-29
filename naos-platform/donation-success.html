@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Server-verified donation confirmation." />
+  <title>Donation Verified – NAOS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/variables.css" />
+  <link rel="stylesheet" href="css/global.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body>
+  <div id="naos-announcement"></div>
+  <div id="naos-header"></div>
+  
+      <main class="section"><div class="container" style="max-width:640px;"><div class="card" style="padding:2rem;text-align:center;"><span class="badge badge-green" style="margin-inline:auto;">Contribution Status</span><h1 style="margin-top:0.65rem;">Donation Confirmation</h1><p id="succDesc" style="color:var(--color-text-muted);margin-block:0.65rem 1.25rem;">Checking verification status...</p><p><strong>Reference:</strong> <span id="succRef">—</span> • <strong>Date:</strong> <span id="succDate">—</span></p><div style="margin-top:1.25rem;"><a href="index.html" class="btn btn-primary">Return Home</a></div></div></div></main>
+    
+  <div id="naos-footer"></div>
+  <script type="module">
+    import { initLayout } from './js/components/layout.js';
+    await initLayout();
+    
+      import { invokeEdgeFunction } from './js/supabase-client.js';
+      const ref = new URLSearchParams(window.location.search).get('reference') || new URLSearchParams(window.location.search).get('ref') || '';
+      document.getElementById('succRef').textContent = ref || 'Missing';
+      document.getElementById('succDate').textContent = new Date().toLocaleDateString();
+      if (ref) {
+        const res = await invokeEdgeFunction('verify-payment', { method: 'POST', body: { reference: ref } });
+        if (res.ok && res.data?.verified) {
+          document.getElementById('succDesc').textContent = 'Thank you. Your payment was verified by our backend verification service.';
+        } else if (res.unconfigured) {
+          document.getElementById('succDesc').textContent = 'Preview mode: connect Supabase Edge Function verify-payment for live confirmation.';
+        } else {
+          window.location.href = `donation-failed.html?ref=${encodeURIComponent(ref)}`;
+        }
+      }
+    
+  </script>
+</body>
+</html>

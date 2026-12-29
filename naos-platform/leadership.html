@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Meet NAOS national executives, regional and school representatives, committees, and advisers." />
+  <title>Meet Our Leadership – NAOS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/variables.css" />
+  <link rel="stylesheet" href="css/global.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+  <link rel="stylesheet" href="css/leadership.css" />
+</head>
+<body>
+  <div id="naos-announcement"></div>
+  <div id="naos-header"></div>
+
+  <main class="leadership-page">
+    <section class="leadership-hero">
+      <div class="container leadership-hero-inner">
+        <nav class="leadership-breadcrumbs" aria-label="Breadcrumb">
+          <a href="index.html">Home</a>
+          <span aria-hidden="true">›</span>
+          <span aria-current="page">Meet Our Leadership</span>
+        </nav>
+        <h1>Meet Our Leadership</h1>
+        <p>The dedicated voices driving progress, unity, and academic excellence for Ogbaru students worldwide.</p>
+      </div>
+    </section>
+
+    <section class="leadership-roster" aria-label="NAOS leadership directory">
+      <div class="container">
+        <p class="leadership-feedback" id="leadershipFeedback" role="status" aria-live="polite">Loading leadership profiles…</p>
+        <div class="leadership-groups">
+          <section class="leadership-group" id="national-executives" data-leadership-group="executive" hidden>
+            <header class="leadership-group-heading">
+              <span class="leadership-eyebrow">National Executive Council (NEC)</span>
+              <h2>National Executive Council <span>(2023/2026 Session)</span></h2>
+            </header>
+            <div class="leadership-grid leadership-grid-executive" data-leadership-grid></div>
+          </section>
+          <section class="leadership-group" id="regional-representatives" data-leadership-group="regional" hidden>
+            <header class="leadership-group-heading">
+              <span class="leadership-eyebrow">Regional Executive &amp; Campus Chapter Leaders</span>
+              <span id="school-representatives" class="leadership-anchor-target" aria-hidden="true"></span>
+              <h2>Regional Executives &amp; Campus Chapter</h2>
+            </header>
+            <div class="leadership-grid" data-leadership-grid></div>
+          </section>
+          <section class="leadership-group" id="committees" data-leadership-group="committee" hidden>
+            <header class="leadership-group-heading">
+              <span class="leadership-eyebrow"></span>
+            </header>
+            <div class="leadership-grid" data-leadership-grid></div>
+          </section>
+          <section class="leadership-group leadership-group-advisory" id="advisory-council" data-leadership-group="advisory" hidden>
+            <header class="leadership-group-heading">
+              <span class="leadership-eyebrow">Major Elders, Supporters &amp; Advisory Patrons</span>
+              <h2>Patrons Council</h2>
+            </header>
+            <div class="leadership-grid leadership-grid-advisory" data-leadership-grid></div>
+          </section>
+          <section class="leadership-group" id="other-leaders" data-leadership-group="other" hidden>
+            <header class="leadership-group-heading">
+              <span class="leadership-eyebrow">NAOS Community</span>
+              <h2>Additional Leaders</h2>
+            </header>
+            <div class="leadership-grid" data-leadership-grid></div>
+          </section>
+        </div>
+        <p class="leadership-empty" id="leadershipEmpty" hidden>Leadership profiles will appear here once they are published by NAOS.</p>
+      </div>
+    </section>
+
+    <section class="leadership-cta">
+      <div class="container leadership-cta-inner">
+        <div>
+          <span class="leadership-cta-eyebrow">Join the leadership / volunteer</span>
+          <h2>Inspire Change. Lead the Future.</h2>
+        </div>
+        <div class="leadership-cta-actions">
+          <a class="btn btn-gold" href="join.html#volunteer-form">Volunteer Now</a>
+          <a class="btn btn-outline-white" href="join.html#membership-form">Join NAOS</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="naos-footer"></div>
+  <script type="module">
+    import { initLayout } from './js/components/layout.js';
+    import { initLeadershipPage } from './js/pages/leadership.js';
+    await initLayout();
+    await initLeadershipPage();
+  </script>
+  <div id="google_translate_element" style="display:none;"></div>
+  <script>
+    function googleTranslateElementInit() {
+      new google.translate.TranslateElement({
+        pageLanguage: 'en',
+        includedLanguages: 'en,fr,es,ar,ig',
+        autoDisplay: false
+      }, 'google_translate_element');
+    }
+  </script>
+  <script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+</body>
+</html>

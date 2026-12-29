@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>NAOS Admin Portal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/variables.css">
+  <link rel="stylesheet" href="../css/global.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body class="admin-page">
+  <section id="adminLoginGate" class="admin-login">
+    <div class="admin-login-card">
+      <a class="admin-brand admin-login-brand" href="../index.html">
+        <span class="admin-brand-mark" aria-hidden="true">N</span>
+        <span><strong>NAOS ADMIN</strong><small>National Secretariat Portal</small></span>
+      </a>
+      <p class="admin-eyebrow">Secure access</p>
+      <h1>Welcome back</h1>
+      <p class="admin-login-copy">Sign in with your NAOS administrator account to continue.</p>
+      <form id="adminLoginForm">
+        <label class="admin-label" for="adminEmail">Email address</label>
+        <input type="email" id="adminEmail" class="admin-input" autocomplete="username" required>
+        <label class="admin-label" for="adminPassword">Password</label>
+        <input type="password" id="adminPassword" class="admin-input" autocomplete="current-password" required>
+        <button type="submit" class="admin-button admin-button-primary admin-login-submit">Sign in</button>
+        <p id="adminLoginError" class="admin-feedback" role="alert" aria-live="polite"></p>
+      </form>
+      <a class="admin-back-link" href="../index.html">← Back to public website</a>
+    </div>
+  </section>
+
+  <div id="adminDashboardShell" class="admin-shell" style="display:none;">
+    <div class="admin-mobile-backdrop" id="adminMobileBackdrop" data-close-sidebar></div>
+    <aside class="admin-sidebar" id="adminSidebar" aria-label="Admin navigation">
+      <a class="admin-brand" href="../index.html">
+        <span class="admin-brand-mark" aria-hidden="true">N</span>
+        <span><strong>NAOS ADMIN</strong><small>National Secretariat Portal</small></span>
+      </a>
+      <div class="admin-sidebar-profile">
+        <span class="admin-avatar" id="adminInitials" aria-hidden="true">NA</span>
+        <span class="admin-profile-copy"><strong id="adminSidebarName">Administrator</strong><small id="adminSidebarRole">NAOS Admin</small></span>
+        <span class="admin-online-dot" aria-label="Online"></span>
+      </div>
+
+      <nav class="admin-navigation">
+        <button type="button" class="admin-nav-link is-active" data-admin-tab="overview" aria-current="page">
+          <span class="admin-nav-icon" aria-hidden="true">⌂</span><span>Overview</span>
+        </button>
+
+        <div class="admin-nav-group" data-role-gate="content">
+          <button type="button" class="admin-nav-heading" data-sidebar-group-toggle aria-expanded="true">
+            <span><span class="admin-nav-icon" aria-hidden="true">▤</span>Content Management</span><span aria-hidden="true">⌄</span>
+          </button>
+          <div class="admin-nav-children">
+            <button type="button" class="admin-nav-child" data-admin-tab="content" data-admin-focus="adminProjectsSection"><span>•</span>Projects</button>
+            <button type="button" class="admin-nav-child" data-admin-tab="content" data-admin-focus="adminEventsSection"><span>•</span>Events &amp; Calendar</button>
+            <button type="button" class="admin-nav-child" data-admin-tab="content" data-admin-focus="adminProgramsSection"><span>•</span>Programmes</button>
+            <button type="button" class="admin-nav-child" data-admin-tab="content" data-admin-focus="adminNewsSection"><span>•</span>News &amp; Press Releases</button>
+            <button type="button" class="admin-nav-child" data-admin-tab="content" data-admin-focus="adminLeadersSection"><span>•</span>Executives &amp; Leaders</button>
+          </div>
+        </div>
+
+        <div class="admin-nav-group" data-role-gate="content">
+          <button type="button" class="admin-nav-heading" data-sidebar-group-toggle aria-expanded="true">
+            <span><span class="admin-nav-icon" aria-hidden="true">♧</span>Student &amp; Operations</span><span aria-hidden="true">⌄</span>
+          </button>
+          <div class="admin-nav-children">
+            <button type="button" class="admin-nav-child" data-admin-tab="community" data-admin-focus="adminMembershipSection"><span>•</span>Membership Applications<span class="admin-nav-count" id="sidebarPendingCount">0</span></button>
+            <button type="button" class="admin-nav-child" data-admin-tab="community" data-admin-focus="adminMessagesSection"><span>•</span>Contact Inquiries</button>
+            <button type="button" class="admin-nav-child" data-admin-tab="community" data-admin-focus="adminTestimonialsSection"><span>•</span>Testimonials</button>
+          </div>
+        </div>
+
+        <div class="admin-nav-group" data-role-gate="finance" hidden>
+          <button type="button" class="admin-nav-heading" data-sidebar-group-toggle aria-expanded="true">
+            <span><span class="admin-nav-icon" aria-hidden="true">₦</span>Financial &amp; Support</span><span aria-hidden="true">⌄</span>
+          </button>
+          <div class="admin-nav-children">
+            <button type="button" class="admin-nav-child" data-admin-tab="finance" data-admin-focus="adminReceiptsSection"><span>•</span>Donations &amp; Transfers<span class="admin-nav-count" id="sidebarPendingReceipts">0</span></button>
+            <button type="button" class="admin-nav-child" data-admin-tab="finance" data-admin-focus="adminFxSection"><span>•</span>Exchange Rates</button>
+          </div>
+        </div>
+
+        <button type="button" class="admin-nav-link" data-admin-tab="audit">
+          <span class="admin-nav-icon" aria-hidden="true">⚙</span><span>Settings &amp; Audit Log</span>
+        </button>
+      </nav>
+
+      <div class="admin-sidebar-bottom">
+        <p><span class="admin-online-dot"></span> System status <strong id="adminSystemStatus">Connected</strong></p>
+        <button type="button" class="admin-nav-link admin-logout-link" id="adminLogoutBtn"><span class="admin-nav-icon" aria-hidden="true">↪</span><span>Log out</span></button>
+      </div>
+    </aside>
+
+    <div class="admin-workspace">
+      <header class="admin-topbar">
+        <button type="button" class="admin-icon-button admin-menu-toggle" id="adminMenuToggle" aria-label="Open navigation" aria-expanded="false">☰</button>
+        <label class="admin-search">
+          <span aria-hidden="true">⌕</span>
+          <input type="search" id="adminGlobalSearch" placeholder="Search applicants, donations, events, or logs..." aria-label="Search admin records">
+          <kbd>Ctrl K</kbd>
+        </label>
+        <div class="admin-topbar-actions">
+          <time id="adminCurrentDate"></time>
+          <button type="button" class="admin-button admin-button-gold" id="adminCreateEventOpen" data-role-gate="content"><span aria-hidden="true">＋</span> Create New Event</button>
+          <div class="admin-notification-wrap">
+            <button type="button" class="admin-icon-button admin-notification-button" id="adminNotifications" aria-label="Notifications" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="admin-notification-badge" id="adminNotificationCount">0</span></button>
+            <div class="admin-popover" id="adminNotificationsPanel" hidden>
+              <strong>Items needing attention</strong>
+              <button type="button" data-admin-tab="community" data-admin-focus="adminMembershipSection" data-role-gate="content">Pending memberships <span id="notificationPendingMembers">0</span></button>
+              <button type="button" data-admin-tab="finance" data-admin-focus="adminReceiptsSection" data-role-gate="finance" hidden>Transfers to verify <span id="notificationPendingReceipts">0</span></button>
+            </div>
+          </div>
+          <div class="admin-account-wrap">
+            <button type="button" class="admin-account-button" id="adminAccountToggle" aria-expanded="false">
+              <span class="admin-account-avatar" id="adminTopInitials">NA</span>
+              <span id="adminTopName">Administrator</span><span aria-hidden="true">⌄</span>
+            </button>
+            <div class="admin-popover admin-account-menu" id="adminAccountMenu" hidden>
+              <strong id="adminAccountName">Administrator</strong>
+              <small id="adminAccountEmail"></small>
+              <a href="../index.html">View public website</a>
+              <button type="button" id="adminAccountLogout">Log out</button>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <main class="admin-main">
+        <div class="admin-breadcrumb"><span>Admin Dashboard</span><span aria-hidden="true">›</span><strong id="adminBreadcrumbCurrent">Overview</strong></div>
+        <div id="adminLoadFeedback" class="admin-system-feedback" role="status" aria-live="polite" hidden></div>
+
+        <section class="admin-panel" data-admin-panel="overview">
+          <div class="admin-page-heading"><div><p class="admin-eyebrow">At a glance</p><h1>Overview</h1><p>Here’s what’s happening across your NAOS portal.</p></div><button type="button" class="admin-button admin-button-light" id="adminRefreshButton">↻ Refresh data</button></div>
+          <div class="admin-kpis">
+            <article class="admin-kpi-card admin-kpi-green" data-role-gate="content"><div><span>Total Registered Students</span><strong id="kpiMembersCount">—</strong><small id="kpiMembersNote">Membership records</small></div><span class="admin-kpi-icon" aria-hidden="true">♧</span></article>
+            <article class="admin-kpi-card admin-kpi-gold" data-role-gate="content"><div><span>Pending Memberships</span><strong id="kpiPendingMemberships">—</strong><small>Review required</small></div><span class="admin-kpi-icon" aria-hidden="true">◷</span></article>
+            <article class="admin-kpi-card admin-kpi-green"><div><span>Active Projects &amp; Events</span><strong id="kpiActiveItems">—</strong><small id="kpiActiveNote">Current activity</small></div><span class="admin-kpi-icon" aria-hidden="true">▣</span></article>
+            <article class="admin-kpi-card admin-kpi-gold" data-role-gate="finance" hidden><div><span>Verified Donations (NGN)</span><strong id="kpiVerifiedDonations">—</strong><small id="kpiPendingTransferNote">Verified contributions</small></div><span class="admin-kpi-icon" aria-hidden="true">▱</span></article>
+          </div>
+
+          <div class="admin-overview-grid">
+            <section class="admin-card admin-pending-card" data-role-gate="content">
+              <div class="admin-card-heading"><div><h2>Pending Membership Applications</h2><p>Review and action recent student applications.</p></div><button type="button" class="admin-text-button" data-admin-tab="community" data-admin-focus="adminMembershipSection">View all →</button></div>
+              <div class="admin-filter-tabs" role="group" aria-label="Filter membership applications">
+                <button type="button" class="is-selected" data-member-filter="all">All</button>
+                <button type="button" data-member-filter="pending">Pending</button>
+                <button type="button" data-member-filter="approved">Approved</button>
+                <button type="button" data-member-filter="rejected">Flagged</button>
+              </div>
+              <div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>Applicant</th><th>Institution</th><th>Reference</th><th>Status</th><th>Actions</th></tr></thead><tbody id="adminOverviewMembersBody"><tr><td colspan="5" class="admin-empty">Sign in to load membership records.</td></tr></tbody></table></div>
+              <p class="admin-table-footnote" id="adminMembershipFootnote"></p>
+            </section>
+
+            <div class="admin-overview-side">
+              <section class="admin-card">
+                <div class="admin-card-heading"><div><h2>Upcoming Events &amp; Programmes</h2><p>Published events on the calendar.</p></div></div>
+                <div class="admin-event-list" id="adminUpcomingEvents"><p class="admin-empty">No upcoming events.</p></div>
+                <button type="button" class="admin-button admin-button-green admin-full-button" data-admin-tab="content" data-admin-focus="adminEventsSection" data-role-gate="content" hidden>Manage events <span aria-hidden="true">→</span></button>
+              </section>
+
+              <section class="admin-card" data-role-gate="finance" hidden>
+                <div class="admin-card-heading"><div><h2>Recent Financial Actions</h2><p>Latest bank transfer receipts.</p></div></div>
+                <div class="admin-finance-list" id="adminRecentFinance"><p class="admin-empty">No recent transfers.</p></div>
+                <button type="button" class="admin-button admin-button-green admin-full-button" data-admin-tab="finance" data-admin-focus="adminReceiptsSection">View donation ledger <span aria-hidden="true">→</span></button>
+              </section>
+            </div>
+          </div>
+
+          <section class="admin-card admin-recent-activity">
+            <div class="admin-card-heading"><div><h2>System Activity &amp; Audit Log</h2><p>Recent changes made in the admin portal.</p></div><button type="button" class="admin-text-button" data-admin-tab="audit">View audit log →</button></div>
+            <div id="adminRecentActivity" class="admin-activity-list"><p class="admin-empty">No recent activity.</p></div>
+          </section>
+        </section>
+
+        <section class="admin-panel" data-admin-panel="content" hidden>
+          <div class="admin-page-heading"><div><p class="admin-eyebrow">Publish and organize</p><h1>Content Management</h1><p>Manage project visibility and your upcoming events.</p></div><button type="button" class="admin-button admin-button-gold" id="adminCreateEventContent" data-role-gate="content">＋ Create New Event</button></div>
+          <section class="admin-card admin-form-card" id="adminProjectsSection">
+            <div class="admin-card-heading"><div><h2>Create a Project</h2><p>Add an initiative to the public NAOS projects page.</p></div></div>
+            <form id="adminCreateProjectForm">
+              <div class="admin-form-grid">
+                <label class="admin-field">Project title *<input type="text" id="npTitle" required maxlength="120"></label>
+                <label class="admin-field">Category *<input type="text" id="npCategory" required maxlength="80"></label>
+                <label class="admin-field">Status<select id="npStatus"><option value="upcoming">Upcoming</option><option value="ongoing">Ongoing</option><option value="completed">Completed</option></select></label>
+                <label class="admin-field">Start date<input type="date" id="npStartDate"></label>
+                <label class="admin-field">Start time (WAT)<input type="time" id="npStartTime"></label>
+              </div>
+              <label class="admin-field">Project summary *<textarea id="npDesc" rows="3" maxlength="300" required placeholder="Briefly describe the project and who it serves."></textarea></label>
+              <label class="admin-checkbox"><input type="checkbox" id="npPublished"><span>Publish immediately</span></label>
+              <div class="admin-form-actions"><p id="npProjectFeedback" class="admin-inline-feedback" role="status" aria-live="polite"></p><button type="submit" class="admin-button admin-button-green">Save project</button></div>
+            </form>
+          </section>
+          <section class="admin-card" id="adminProjectsListSection">
+            <div class="admin-card-heading"><div><h2>Projects</h2><p>Publish or unpublish a project.</p></div></div>
+            <div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>Title</th><th>Status</th><th>Visibility</th><th>Action</th></tr></thead><tbody id="adminProjectsBody"></tbody></table></div>
+          </section>
+          <section class="admin-card" id="adminEventsSection">
+            <div class="admin-card-heading"><div><h2>Events &amp; Calendar</h2><p>Review event dates and publication status.</p></div><button type="button" class="admin-button admin-button-green" id="adminCreateEventInline" data-role-gate="content">＋ New event</button></div>
+            <div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>Event</th><th>Date</th><th>Venue</th><th>Visibility</th><th>Action</th></tr></thead><tbody id="adminEventsBody"></tbody></table></div>
+          </section>
+          <section class="admin-card" id="adminProgramsSection"><div class="admin-card-heading"><div><h2>Programmes</h2><p>Review programme availability and publication status.</p></div></div><div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>Programme</th><th>Category</th><th>Status</th><th>Applications</th><th>Visibility</th><th>Action</th></tr></thead><tbody id="adminProgramsBody"></tbody></table></div></section>
+          <section class="admin-card" id="adminNewsSection"><div class="admin-card-heading"><div><h2>News &amp; Press Releases</h2><p>Review publication status of news articles.</p></div></div><div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>Title</th><th>Category</th><th>Published</th><th>Visibility</th><th>Action</th></tr></thead><tbody id="adminNewsBody"></tbody></table></div></section>
+          <section class="admin-card" id="adminLeadersSection"><div class="admin-card-heading"><div><h2>Executives &amp; Leaders</h2><p>Manage which leadership profiles appear publicly.</p></div></div><div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>Name</th><th>Position</th><th>Institution</th><th>Visibility</th><th>Action</th></tr></thead><tbody id="adminLeadersBody"></tbody></table></div></section>
+        </section>
+
+        <section class="admin-panel" data-admin-panel="community" hidden>
+          <div class="admin-page-heading"><div><p class="admin-eyebrow">People &amp; messages</p><h1>Student &amp; Operations</h1><p>Review membership requests, inquiries, and community stories.</p></div></div>
+          <section class="admin-card" id="adminMembershipSection"><div class="admin-card-heading"><div><h2>Membership Applications</h2><p>Review applicant details and supporting documents.</p></div></div><div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>Applicant</th><th>Category</th><th>Institution</th><th>Status</th><th>Student ID</th><th>Actions</th></tr></thead><tbody id="adminMembersBody"></tbody></table></div></section>
+          <section class="admin-card" id="adminMessagesSection"><div class="admin-card-heading"><div><h2>Contact Inquiries</h2><p>Mark enquiries resolved after responding.</p></div></div><div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>Sender</th><th>Message</th><th>Status</th><th>Action</th></tr></thead><tbody id="adminMessagesBody"></tbody></table></div></section>
+          <section class="admin-card" id="adminTestimonialsSection"><div class="admin-card-heading"><div><h2>Testimonials</h2><p>Moderate testimonials before they appear publicly.</p></div></div><div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>Author</th><th>Message</th><th>Status</th><th>Actions</th></tr></thead><tbody id="adminTestimonialsBody"></tbody></table></div></section>
+        </section>
+
+        <section class="admin-panel" data-admin-panel="finance" hidden>
+          <div class="admin-page-heading"><div><p class="admin-eyebrow">Donations &amp; transparency</p><h1>Financial &amp; Support</h1><p>Verify transfer receipts and review donation exchange rates.</p></div></div>
+          <section class="admin-kpi-card admin-finance-total"><div><span>Verified Funds Raised (NGN)</span><strong id="finVerifiedTotalNgn">₦0.00</strong><small>Confirmed contributions only</small></div></section>
+          <section class="admin-card" id="adminReceiptsSection"><div class="admin-card-heading"><div><h2>Bank Transfer Receipts</h2><p>Open the receipt before verifying a transfer.</p></div></div><div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>Reference</th><th>Amount</th><th>Uploaded</th><th>Status</th><th>Actions</th></tr></thead><tbody id="adminReceiptsBody"></tbody></table></div></section>
+          <section class="admin-card" id="adminFxSection"><div class="admin-card-heading"><div><h2>Exchange Rates</h2><p>Rates currently available to the donation checkout.</p></div></div><div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>Currency</th><th>Rate to NGN</th><th>Provider</th><th>Updated</th><th>Status</th></tr></thead><tbody id="adminFxBody"></tbody></table></div></section>
+        </section>
+
+        <section class="admin-panel" data-admin-panel="audit" hidden>
+          <div class="admin-page-heading"><div><p class="admin-eyebrow">Accountability</p><h1>Settings &amp; Audit Log</h1><p>Review recent activity recorded by the admin portal.</p></div></div>
+          <section class="admin-card"><div class="admin-card-heading"><div><h2>Activity Audit Logs</h2><p>The latest 50 recorded admin actions.</p></div></div><div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>Time</th><th>Action</th><th>Entity</th><th>Details</th></tr></thead><tbody id="adminAuditLogsBody"></tbody></table></div></section>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <dialog class="admin-event-dialog" id="adminEventDialog" aria-labelledby="adminEventDialogTitle">
+    <form id="adminCreateEventForm" method="dialog">
+      <div class="admin-dialog-heading"><div><p class="admin-eyebrow">Content Management</p><h2 id="adminEventDialogTitle">Create New Event</h2></div><button type="button" class="admin-icon-button" data-close-event-dialog aria-label="Close dialog">×</button></div>
+      <div class="admin-form-grid">
+        <label class="admin-field">Event title *<input id="neTitle" type="text" required maxlength="140"></label>
+        <label class="admin-field">Category *<input id="neCategory" type="text" required maxlength="80" placeholder="e.g. Education"></label>
+        <label class="admin-field">Event date *<input id="neDate" type="date" required></label>
+        <label class="admin-field">Event time<input id="neTime" type="text" maxlength="40" placeholder="e.g. 10:00 AM"></label>
+        <label class="admin-field admin-field-wide">Venue<input id="neVenue" type="text" maxlength="160" placeholder="Venue or online"></label>
+        <label class="admin-field admin-field-wide">Description *<textarea id="neDescription" rows="4" required maxlength="2000"></textarea></label>
+      </div>
+      <div class="admin-dialog-options"><label class="admin-checkbox"><input id="nePublished" type="checkbox"><span>Publish event immediately</span></label><label class="admin-checkbox"><input id="neRegistrationOpen" type="checkbox"><span>Open registration</span></label></div>
+      <p id="neEventFeedback" class="admin-inline-feedback" role="status" aria-live="polite"></p>
+      <div class="admin-dialog-actions"><button type="button" class="admin-button admin-button-light" data-close-event-dialog>Cancel</button><button type="submit" class="admin-button admin-button-green">Save event</button></div>
+    </form>
+  </dialog>
+
+  <dialog class="admin-event-dialog admin-member-dialog" id="adminMemberDialog" aria-labelledby="adminMemberDialogTitle">
+    <div>
+      <div class="admin-dialog-heading"><div><p class="admin-eyebrow">Membership review</p><h2 id="adminMemberDialogTitle">Applicant details</h2></div><button type="button" class="admin-icon-button" data-close-member-dialog aria-label="Close dialog">×</button></div>
+      <dl class="admin-member-details">
+        <div><dt>Full name</dt><dd id="reviewMemberName"></dd></div>
+        <div><dt>Reference</dt><dd id="reviewMemberReference"></dd></div>
+        <div><dt>Email</dt><dd id="reviewMemberEmail"></dd></div>
+        <div><dt>Phone</dt><dd id="reviewMemberPhone"></dd></div>
+        <div><dt>Institution</dt><dd id="reviewMemberInstitution"></dd></div>
+        <div><dt>Department / course</dt><dd id="reviewMemberCourse"></dd></div>
+        <div><dt>Academic level</dt><dd id="reviewMemberLevel"></dd></div>
+        <div><dt>Membership category</dt><dd id="reviewMemberCategory"></dd></div>
+        <div class="admin-member-detail-wide"><dt>Community details</dt><dd id="reviewMemberCommunity"></dd></div>
+        <div><dt>Submitted</dt><dd id="reviewMemberSubmitted"></dd></div>
+        <div><dt>Status</dt><dd id="reviewMemberStatus"></dd></div>
+      </dl>
+      <p id="reviewMemberFeedback" class="admin-inline-feedback" role="status" aria-live="polite"></p>
+      <div class="admin-dialog-actions">
+        <button type="button" class="admin-button admin-button-light" data-close-member-dialog>Close</button>
+        <button type="button" class="admin-button admin-button-light" id="reviewMemberDocument" data-member-document="" hidden>Open Student ID</button>
+        <button type="button" class="admin-button admin-button-danger" id="reviewMemberReject" data-mem="" data-st="rejected">Reject</button>
+        <button type="button" class="admin-button admin-button-green" id="reviewMemberApprove" data-mem="" data-st="approved">Approve application</button>
+      </div>
+    </div>
+  </dialog>
+
+  <script type="module">
+    import { initAdminPortal } from './js/admin-app.js';
+    await initAdminPortal();
+  </script>
+</body>
+</html>

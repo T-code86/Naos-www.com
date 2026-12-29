@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Join NAOS as a student member and access academic, leadership, welfare, and community opportunities." />
+  <title>Join NAOS – Membership Portal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/variables.css" />
+  <link rel="stylesheet" href="css/global.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+  <link rel="stylesheet" href="css/join.css" />
+</head>
+<body class="join-page">
+  <div id="naos-announcement"></div>
+  <div id="naos-header"></div>
+
+  <main>
+    <section class="join-hero">
+      <img class="join-hero-art" src="assets/images/home-campus-illustration.svg" alt="" />
+      <div class="join-hero-pattern" aria-hidden="true"></div>
+      <div class="container join-hero-inner">
+        <div class="join-hero-copy">
+          <span class="join-hero-eyebrow">Student Membership Portal</span>
+          <h1>Become a Member of NAOS</h1>
+          <p>Join thousands of Ogbaru students across tertiary institutions in Nigeria. Unite for excellence, welfare, leadership, and community impact.</p>
+          <nav class="join-breadcrumbs" aria-label="Breadcrumb">
+            <a href="index.html">Home</a>
+            <span aria-hidden="true">›</span>
+            <span aria-current="page">Join Us / Membership</span>
+          </nav>
+        </div>
+      </div>
+    </section>
+
+    <section class="join-main">
+      <div class="container join-layout">
+        <div class="join-information">
+          <section aria-labelledby="join-benefits-title">
+            <h2 class="join-section-title" id="join-benefits-title">Why Join NAOS?</h2>
+            <div class="join-benefits-grid">
+              <article class="join-benefit-card">
+                <span class="join-benefit-icon" aria-hidden="true">✦</span>
+                <h3>Bursaries &amp; Academic Aid</h3>
+                <p>Access to verified student scholarships, bursary schemes, and educational materials.</p>
+              </article>
+              <article class="join-benefit-card">
+                <span class="join-benefit-icon" aria-hidden="true">↗</span>
+                <h3>Leadership &amp; Mentorship</h3>
+                <p>Direct mentorship from alumni, leadership training workshops, and executive pathways.</p>
+              </article>
+              <article class="join-benefit-card">
+                <span class="join-benefit-icon" aria-hidden="true">♧</span>
+                <h3>Community &amp; Networking</h3>
+                <p>Connect with Ogbaru students across campuses nationwide and join local town chapters.</p>
+              </article>
+              <article class="join-benefit-card">
+                <span class="join-benefit-icon" aria-hidden="true">♥</span>
+                <h3>Welfare &amp; Emergency Support</h3>
+                <p>Dedicated student welfare assistance, accommodation guidance, and peer advocacy.</p>
+              </article>
+            </div>
+          </section>
+
+          <section class="join-eligibility" aria-labelledby="join-eligibility-title">
+            <h2 class="join-section-title" id="join-eligibility-title">Eligibility &amp; Requirements</h2>
+            <div class="join-requirements">
+              <h3>Membership Requirements</h3>
+              <ul>
+                <li>Must be an indigene of Ogbaru LGA, Anambra State.</li>
+                <li>Currently enrolled in an accredited tertiary institution (University, Polytechnic, College of Education).</li>
+                <li>Valid Student ID or Admission Letter / Matriculation details.</li>
+                <li>Active participation in NAOS chapter activities.</li>
+              </ul>
+            </div>
+          </section>
+        </div>
+
+        <form class="join-form" id="membership-form">
+          <div class="join-form-heading">
+            <h2>Membership Registration Form</h2>
+            <p>Complete the form below to register and receive your NAOS student membership ID.</p>
+          </div>
+
+          <div class="join-progress" id="membershipProgress" aria-label="Membership application progress">
+            <p class="join-progress-label" id="membershipStepLabel">Step 1 of 2: Personal &amp; Academic Details</p>
+            <div class="join-progress-track" aria-hidden="true">
+              <span class="join-progress-fill" id="membershipProgressFill"></span>
+              <span class="join-progress-point join-progress-point-first is-current"></span>
+              <span class="join-progress-point join-progress-point-last"></span>
+            </div>
+          </div>
+
+          <div class="join-form-fields" id="membershipFormFields">
+            <div class="join-form-grid">
+              <div class="form-group">
+                <label for="mFirstName" class="form-label">First Name *</label>
+                <input type="text" id="mFirstName" class="form-control" autocomplete="given-name" required />
+              </div>
+              <div class="form-group">
+                <label for="mLastName" class="form-label">Last Name *</label>
+                <input type="text" id="mLastName" class="form-control" autocomplete="family-name" required />
+              </div>
+              <div class="form-group">
+                <label for="mEmail" class="form-label">Email Address *</label>
+                <input type="email" id="mEmail" class="form-control" autocomplete="email" required />
+              </div>
+              <div class="form-group">
+                <label for="mPhone" class="form-label">Phone Number (+234) *</label>
+                <input type="tel" id="mPhone" class="form-control" autocomplete="tel" required />
+              </div>
+              <div class="form-group join-form-full">
+                <label for="mCommunity" class="form-label">Ogbaru Community / Hometown *</label>
+                <select id="mCommunity" class="form-control" required>
+                  <option value="">Select your community...</option>
+                  <option>Atani</option>
+                  <option>Akili-Ogidi</option>
+                  <option>Akili-Ozizor</option>
+                  <option>Amiyi</option>
+                  <option>Mputu</option>
+                  <option>Obeagwe</option>
+                  <option>Ochuche-Umuodu</option>
+                  <option>Odekpe</option>
+                  <option>Ogwu-Aniocha</option>
+                  <option>Ogwu-Ikpele</option>
+                  <option>Ohita</option>
+                  <option>Okpoko</option>
+                  <option>Ogbakuba</option>
+                  <option>Ossomala</option>
+                  <option>Umunankwo</option>
+                  <option>Umuzu</option>
+                  <option>Other / Diaspora</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="mInstitution" class="form-label">Institution / School *</label>
+                <input type="text" id="mInstitution" class="form-control" autocomplete="organization" required />
+              </div>
+              <div class="form-group">
+                <label for="mCourse" class="form-label">Course of Study *</label>
+                <input type="text" id="mCourse" class="form-control" required />
+              </div>
+              <div class="form-group">
+                <label for="mMatriculation" class="form-label">Matriculation Number / ID *</label>
+                <input type="text" id="mMatriculation" class="form-control" required />
+              </div>
+              <div class="form-group">
+                <label for="mLevel" class="form-label">Year / Level of Study *</label>
+                <select id="mLevel" class="form-control" required>
+                  <option value="">Select level...</option>
+                  <option value="100L">100L</option>
+                  <option value="200L">200L</option>
+                  <option value="300L">300L</option>
+                  <option value="400L">400L</option>
+                  <option value="500L">500L</option>
+                  <option value="Postgraduate">Postgraduate</option>
+                </select>
+              </div>
+              <div class="form-group join-form-full">
+                <label for="mStudentId" class="form-label">Upload Student ID or Admission Letter *</label>
+                <input type="file" id="mStudentId" class="join-file-input" accept=".pdf,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png" required />
+                <span class="join-file-hint">PDF or JPEG/PNG image. Maximum file size: 5 MB.</span>
+              </div>
+            </div>
+
+            <label class="join-consent">
+              <input type="checkbox" id="mConfirm" required />
+              <span>I confirm that I am an indigene of Ogbaru LGA and agree to the NAOS Constitution &amp; Code of Conduct.</span>
+            </label>
+
+            <p class="join-form-feedback" id="mFeedback" role="status" aria-live="polite" hidden></p>
+            <button type="submit" class="btn btn-gold join-submit-button" id="membershipSubmit">
+              <span>Submit Membership Application</span><span aria-hidden="true">→</span>
+            </button>
+            <p class="join-help">Need help? Contact our National Secretariat at <a href="mailto:membership@naosstudents.org">membership@naosstudents.org</a></p>
+          </div>
+
+          <section class="join-success" id="membershipSuccess" aria-live="polite" hidden>
+            <span class="join-success-icon" aria-hidden="true">✓</span>
+            <h3>Application submitted</h3>
+            <p>Your membership application has been received. Keep your reference ID for follow-up.</p>
+            <p class="join-reference">Reference ID: <strong id="membershipReference"></strong></p>
+          </section>
+        </form>
+      </div>
+    </section>
+
+    <section class="join-volunteer-section" id="volunteer">
+      <div class="container">
+        <div class="join-volunteer-heading">
+          <span class="join-hero-eyebrow">Give your time and skills</span>
+          <h2>Interested in volunteering?</h2>
+          <p>Help us deliver student and community initiatives across Ogbaru.</p>
+        </div>
+        <form class="join-volunteer-form" id="volunteer-form">
+          <div class="join-form-grid">
+            <div class="form-group">
+              <label for="vName" class="form-label">Full Name *</label>
+              <input type="text" id="vName" class="form-control" autocomplete="name" required />
+            </div>
+            <div class="form-group">
+              <label for="vEmail" class="form-label">Email *</label>
+              <input type="email" id="vEmail" class="form-control" autocomplete="email" required />
+            </div>
+            <div class="form-group">
+              <label for="vPhone" class="form-label">Phone *</label>
+              <input type="tel" id="vPhone" class="form-control" autocomplete="tel" required />
+            </div>
+            <div class="form-group">
+              <label for="vArea" class="form-label">Area *</label>
+              <select id="vArea" class="form-control">
+                <option>Events</option>
+                <option>Media</option>
+                <option>Welfare</option>
+                <option>Education</option>
+                <option>Community Development</option>
+                <option>Administration</option>
+                <option>Other</option>
+              </select>
+            </div>
+            <div class="form-group join-form-full">
+              <label for="vNotes" class="form-label">Skills &amp; Availability *</label>
+              <textarea id="vNotes" rows="3" class="form-control" required></textarea>
+            </div>
+          </div>
+          <button type="submit" class="btn btn-primary">Submit Volunteer Application</button>
+          <p id="vFeedback" class="form-hint" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+  
+  <div id="naos-footer"></div>
+  <script type="module">
+    import { initLayout } from './js/components/layout.js';
+    import { wireJoinAndLeadershipForms } from './js/pages/submissions.js';
+    await initLayout();
+    wireJoinAndLeadershipForms();
+  </script>
+  <div id="google_translate_element" style="display:none;"></div>
+  <script>
+    function googleTranslateElementInit() {
+      new google.translate.TranslateElement({
+        pageLanguage: 'en',
+        includedLanguages: 'en,fr,es,ar,ig',
+        autoDisplay: false
+      }, 'google_translate_element');
+    }
+  </script>
+  <script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+  
+  <style>
+    .contact-notice-overlay {
+      position: fixed !important;
+      inset: 0 !important;
+      width: 100vw !important;
+      height: 100vh !important;
+      background: rgba(0, 0, 0, 0.58) !important;
+      display: flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      padding: 1rem !important;
+      z-index: 99999 !important;
+    }
+  
+    .contact-notice-overlay[hidden] {
+      display: none !important;
+    }
+  
+    .contact-notice-box {
+      position: relative;
+      width: 100%;
+      max-width: 420px;
+      background: #ffffff;
+      border-radius: 14px;
+      padding: 1.5rem;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+      text-align: center;
+    }
+  
+    .contact-notice-box h3 {
+      margin: 0 0 0.75rem;
+      color: #0b4f34;
+    }
+  
+    .contact-notice-box p {
+      margin: 0 0 1.25rem;
+      color: #374151;
+      line-height: 1.5;
+      font-size: 0.95rem;
+    }
+  
+    .contact-notice-close {
+      position: absolute;
+      top: 0.65rem;
+      right: 0.85rem;
+      background: none;
+      border: 0;
+      font-size: 1.5rem;
+      line-height: 1;
+      cursor: pointer;
+      color: #4b5563;
+    }
+  
+    .contact-notice-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+    }
+  </style>
+  
+  <div id="contactNoticeModal" class="contact-notice-overlay" role="dialog" aria-modal="true"
+    aria-labelledby="noticeModalTitle" hidden>
+    <div class="contact-notice-box">
+      <button type="button" class="contact-notice-close" id="closeNoticeModal" aria-label="Close popup">×</button>
+      <h3 id="noticeModalTitle">Application Received</h3>
+      <p>
+        We have received your message, but because our database is not completely set up yet, please contact us directly
+        through Email or WhatsApp so we can respond promptly.
+      </p>
+      <div class="contact-notice-actions">
+        <a class="btn btn-primary" href="mailto:nationalassociationofogbarustu@gmail.com">Send Email</a>
+        <a class="btn" href="https://wa.me/2349076292400" target="_blank" rel="noopener noreferrer">Chat on WhatsApp</a>
+      </div>
+    </div>
+  </div>
+  
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const modal = document.getElementById('contactNoticeModal');
+      const closeBtn = document.getElementById('closeNoticeModal');
+      const forms = document.querySelectorAll('#membership-form, #volunteer-form');
+
+      if (!modal || !forms.length) return;
+
+      const closeModal = () => {
+        modal.hidden = true;
+      };
+
+      forms.forEach((form) => {
+        form.addEventListener(
+          'submit',
+          (e) => {
+            e.preventDefault();
+            e.stopImmediatePropagation();
+            modal.hidden = false;
+            form.reset();
+          },
+          true
+        );
+      });
+
+      closeBtn?.addEventListener('click', closeModal);
+      modal.addEventListener('click', (e) => {
+        if (e.target === modal) closeModal();
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && !modal.hidden) closeModal();
+      });
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Explore published NAOS student and community projects." />
+  <title>NAOS Projects</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/variables.css" />
+  <link rel="stylesheet" href="css/global.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+  <link rel="stylesheet" href="css/projects.css" />
+</head>
+<body>
+  <div id="naos-announcement"></div>
+  <div id="naos-header"></div>
+
+  <main class="projects-page">
+    <section class="projects-hero">
+      <div class="container projects-hero-inner">
+        <span class="projects-eyebrow">National Association of Ogbaru Students</span>
+        <h1>NAOS Projects</h1>
+        <p>Discover initiatives supporting students, strengthening communities, and developing the next generation of Ogbaru leaders.</p>
+      </div>
+    </section>
+
+    <section class="projects-explorer" id="project-explorer" aria-labelledby="projects-heading">
+      <div class="container">
+        <div class="projects-section-heading">
+          <div>
+            <span class="projects-kicker">Our work in action</span>
+            <h2 id="projects-heading">Explore our projects</h2>
+          </div>
+          <p>Browse published projects by name, category, or progress.</p>
+        </div>
+
+        <div class="projects-toolbar" aria-label="Project filters">
+          <label class="projects-search">
+            <span class="sr-only">Search projects</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 5 5"></path></svg>
+            <input id="projectSearch" type="search" placeholder="Search projects" autocomplete="off" />
+          </label>
+          <label class="projects-category">
+            <span class="sr-only">Filter by category</span>
+            <select id="projectCategory">
+              <option value="">All categories</option>
+            </select>
+          </label>
+          <div class="projects-status-filters" role="group" aria-label="Filter by project status">
+            <button type="button" class="is-active" data-project-status="all" aria-pressed="true">All Projects</button>
+            <button type="button" data-project-status="completed" aria-pressed="false">Completed</button>
+            <button type="button" data-project-status="ongoing" aria-pressed="false">Ongoing</button>
+            <button type="button" data-project-status="upcoming" aria-pressed="false">Upcoming</button>
+          </div>
+        </div>
+
+        <p class="projects-result-count" id="projectsResultCount" role="status" aria-live="polite"></p>
+        <div class="projects-feedback" id="projectsFeedback" role="status" aria-live="polite" hidden></div>
+        <section class="project-featured" id="featuredProject" aria-label="Featured project" hidden></section>
+        <div class="projects-grid" id="projectsGrid" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section class="projects-cta" aria-labelledby="projects-cta-title">
+      <div class="container projects-cta-inner">
+        <div>
+          <span class="projects-cta-eyebrow">Build with us</span>
+          <h2 id="projects-cta-title">Have a project idea or want to get involved?</h2>
+          <p>Contact NAOS to discuss student and community initiatives.</p>
+        </div>
+        <a class="btn btn-gold" href="contact.html">Talk to NAOS <span aria-hidden="true">→</span></a>
+      </div>
+    </section>
+  </main>
+
+  <div id="naos-footer"></div>
+  <script type="module">
+    import { initLayout } from './js/components/layout.js';
+    import { initProjectsPage } from './js/pages/projects.js';
+    await initLayout();
+    await initProjectsPage();
+  </script>
+
+  <div id="google_translate_element" style="display:none;"></div>
+  <script>
+    function googleTranslateElementInit() {
+      new google.translate.TranslateElement({
+        pageLanguage: 'en',
+        includedLanguages: 'en,fr,es,ar,ig',
+        autoDisplay: false
+      }, 'google_translate_element');
+    }
+  </script>
+  <script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+</body>
+</html>

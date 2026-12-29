@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Read about NAOS project goals, activities, beneficiaries, and outcomes." />
+  <title>Project Details – NAOS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/variables.css" />
+  <link rel="stylesheet" href="css/global.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+  <link rel="stylesheet" href="css/project-details.css" />
+</head>
+<body>
+  <div id="naos-announcement"></div>
+  <div id="naos-header"></div>
+
+  <main class="project-detail-page">
+    <section class="project-detail-hero">
+      <div class="container">
+        <nav class="project-detail-breadcrumbs" aria-label="Breadcrumb">
+          <a href="projects.html">Projects</a>
+          <span aria-hidden="true">›</span>
+          <span aria-current="page">Project details</span>
+        </nav>
+        <div class="project-detail-hero-copy">
+          <div class="project-detail-meta">
+            <span class="project-detail-category" id="projectCategory"></span>
+            <span class="project-detail-status" id="projectStatus"></span>
+          </div>
+          <h1 id="projectTitle">Loading project…</h1>
+          <p id="projectSummary"></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="project-detail-main">
+      <div class="container">
+        <p class="project-detail-feedback" id="projectDetailFeedback" role="status" aria-live="polite">Loading project details…</p>
+        <article class="project-detail-content" id="projectDetailContent" hidden>
+          <p class="project-detail-sample-notice" id="projectDetailSampleNotice" hidden>Sample placeholder only. This is example content, not a real NAOS project.</p>
+          <div class="project-detail-layout">
+            <div class="project-detail-primary">
+              <img class="project-detail-cover" id="projectCoverImage" alt="" />
+              <section class="project-detail-section project-detail-overview" id="projectOverviewSection" hidden>
+                <h2>Project Overview</h2>
+                <p id="projectBackground"></p>
+              </section>
+              <section class="project-detail-section" id="projectObjectivesSection" hidden>
+                <h2>Objectives</h2>
+                <p id="projectObjectives"></p>
+              </section>
+              <section class="project-detail-section" id="projectActivitiesSection" hidden>
+                <h2>Activities</h2>
+                <p id="projectActivities"></p>
+              </section>
+              <section class="project-detail-section" id="projectResultsSection" hidden>
+                <h2>Results &amp; Outcomes</h2>
+                <p id="projectResults"></p>
+              </section>
+            </div>
+            <aside class="project-detail-sidebar" aria-labelledby="project-facts-title">
+              <h2 id="project-facts-title">Project at a glance</h2>
+              <dl class="project-facts" id="projectFacts"></dl>
+              <section class="project-beneficiaries" id="projectBeneficiariesSection" hidden>
+                <h3>Who it supports</h3>
+                <p id="projectBeneficiaries"></p>
+              </section>
+              <a class="btn btn-outline btn-sm project-back-link" href="projects.html">Browse all projects <span aria-hidden="true">←</span></a>
+            </aside>
+          </div>
+        </article>
+        <div class="project-detail-error-actions" id="projectDetailErrorActions" hidden>
+          <a class="btn btn-primary" href="projects.html">Return to Projects</a>
+          <a class="btn btn-outline" href="contact.html">Contact NAOS</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="project-detail-cta">
+      <div class="container project-detail-cta-inner">
+        <div>
+          <span class="project-detail-cta-eyebrow">Explore more</span>
+          <h2>See how NAOS projects support students and communities.</h2>
+        </div>
+        <a class="btn btn-gold" href="projects.html">All Projects <span aria-hidden="true">→</span></a>
+      </div>
+    </section>
+  </main>
+
+  <div id="naos-footer"></div>
+  <script type="module">
+    import { initLayout } from './js/components/layout.js';
+    import { initProjectDetailsPage } from './js/pages/project-details.js';
+    await initLayout();
+    await initProjectDetailsPage();
+  </script>
+</body>
+</html>

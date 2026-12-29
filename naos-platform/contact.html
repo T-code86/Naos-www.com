@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Get in touch with the National Association of Ogbaru Students.">
+  <title>Contact Us | NAOS</title>
+  <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="css/contact.css">
+  <script type="module">
+    import { initLayout } from "./js/components/layout.js";
+    import { wireContactForm } from "./js/pages/submissions.js";
+
+    await initLayout();
+    wireContactForm();
+  </script>
+</head>
+<body class="contact-page">
+  <div id="naos-announcement"></div>
+  <div id="naos-header"></div>
+  <main>
+    <section class="contact-hero" aria-labelledby="contact-title">
+      <div class="container contact-hero-inner">
+        <p class="contact-eyebrow">We are here for you</p>
+        <h1 id="contact-title">Contact Us</h1>
+        <nav class="contact-breadcrumb" aria-label="Breadcrumb">
+          <a href="index.html">Home</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page">Contact Us</span>
+        </nav>
+      </div>
+      <span class="contact-hero-shape contact-hero-shape-one" aria-hidden="true"></span>
+      <span class="contact-hero-shape contact-hero-shape-two" aria-hidden="true"></span>
+      <span class="contact-hero-shape contact-hero-shape-three" aria-hidden="true"></span>
+    </section>
+
+    <section class="contact-quick-section" aria-label="Contact information">
+      <div class="container">
+        <div class="contact-quick-grid">
+          <article class="contact-info-card">
+            <span class="contact-icon" aria-hidden="true">
+              <svg viewBox="0 0 48 48" fill="none"><path d="M7 12.5h34v23H7z" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/><path d="m8 14 16 13 16-13" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+            <h2>Email Us</h2>
+            <a href="https://mail.google.com/mail/?view=cm&to=nationalassociationofogbarustu@gmail.com" target="_blank"
+              rel="noopener noreferrer">
+              Click Me
+            </a>
+          </article>
+          <article class="contact-info-card">
+            <span class="contact-icon" aria-hidden="true">
+              <svg viewBox="0 0 48 48" fill="none"><path d="M15.1 7.5h5.7l3 9-4.1 3.2a29 29 0 0 0 8.6 8.6l3.2-4.1 9 3v5.7c0 2.2-1.8 4-4 4C21 35.8 12.2 27 12.2 15.5c0-2.2 1.8-4 4-4Z" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+            <h2>Call Us</h2>
+            <a href="tel:+23480062674636">+234 907 629 2400</a>
+            <a href="tel:+2341234567890">+234 907 629 2400</a>
+            <a class="contact-card-action" href="tel:+2341234567890">Call now <span aria-hidden="true">&#10132;</span></a>
+          </article>
+          <article class="contact-info-card">
+            <span class="contact-icon" aria-hidden="true">
+              <svg viewBox="0 0 48 48" fill="none"><path d="M38 20.5c0 10-14 21-14 21s-14-11-14-21a14 14 0 1 1 28 0Z" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/><circle cx="24" cy="20" r="4.5" stroke="currentColor" stroke-width="2.5"/></svg>
+            </span>
+            <h2>Visit Us</h2>
+            <p>Ogbaru, Anambra State,<br>Nigeria</p>
+            <a class="contact-card-action" href="#contact-location">Get directions <span aria-hidden="true">&#10132;</span></a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact-content-section" id="contact-message">
+      <div class="container">
+        <div class="contact-content-grid">
+          <div class="contact-form-column">
+            <p class="contact-section-kicker">Let's talk</p>
+            <h2 class="contact-section-title">Send Us a Message</h2>
+            <form class="contact-form-card" id="contactForm">
+              <h3>Reach Out to Us</h3>
+              <p class="contact-form-intro">Have a question or need support? Send us a message and our team will be in touch.</p>
+              <p class="service-enquiry-hint" id="serviceEnquiryHint" hidden></p>
+              <div class="contact-form-fields">
+                <label class="contact-field">
+                  <span>Full Name <b aria-hidden="true">*</b></span>
+                  <input type="text" id="cName" name="full_name" autocomplete="name" placeholder="Enter your full name" required maxlength="120">
+                </label>
+                <label class="contact-field">
+                  <span>Email Address <b aria-hidden="true">*</b></span>
+                  <input type="email" id="cEmail" name="email" autocomplete="email" placeholder="Enter your email address" required maxlength="254">
+                </label>
+                <label class="contact-field contact-field-wide">
+                  <span>Subject <b aria-hidden="true">*</b></span>
+                  <input type="text" id="cSubject" name="subject" placeholder="How can we help?" required maxlength="160">
+                </label>
+                <label class="contact-field contact-field-wide">
+                  <span>Message <b aria-hidden="true">*</b></span>
+                  <textarea id="cMessage" name="message_body" rows="5" placeholder="Write your message here..." required maxlength="5000"></textarea>
+                </label>
+              </div>
+              <input type="hidden" id="cCategory" name="enquiry_category" value="General Enquiry">
+              <div class="contact-consent-row">
+                <input type="checkbox" id="cConsent" name="privacy_consent" required>
+                <label for="cConsent">I agree to the privacy policy and terms.</label>
+              </div>
+              <p class="contact-form-note">Please do not include passwords, identity documents, or other sensitive information in your message.</p>
+              <div class="contact-form-submit-row">
+                <button class="btn btn-primary contact-submit-button" type="submit">Send Message <span aria-hidden="true">&#10132;</span></button>
+                <p id="cFeedback" class="contact-feedback" role="status" aria-live="polite"></p>
+              </div>
+              <div class="contact-honeypot" aria-hidden="true">
+                <label for="cWebsiteTrap">Leave this field empty</label>
+                <input id="cWebsiteTrap" name="website_trap" type="text" tabindex="-1" autocomplete="off">
+              </div>
+            </form>
+          </div>
+
+          <aside class="contact-aside">
+            <section class="contact-location-card" id="contact-location" aria-labelledby="location-title">
+              <div class="contact-aside-heading">
+                <div>
+                  <p class="contact-section-kicker">Find us</p>
+                  <h2 id="location-title">Our Location</h2>
+                </div>
+                <span class="contact-aside-pin" aria-hidden="true">⌖</span>
+              </div>
+              <p class="contact-location-address">Ogbaru, Anambra State, Nigeria</p>
+              <div class="contact-map-frame">
+                <iframe title="Map of Ogbaru, Anambra State"
+                  src="https://maps.google.com/maps?q=Ogbaru,+Anambra+State,+Nigeria&ll=6.0167,6.7500&z=11&output=embed" loading="eager"
+                  referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+              </div>
+              <a class="contact-directions-link" href="https://www.google.com/maps/search/?api=1&amp;query=Ogbaru%2C%20Anambra%20State%2C%20Nigeria" target="_blank" rel="noopener noreferrer">Open Anambra map <span aria-hidden="true">↗</span></a>
+            </section>
+
+            <section class="contact-faq" aria-labelledby="faq-title">
+              <p class="contact-section-kicker">Need a quick answer?</p>
+              <h2 id="faq-title">Frequently Asked Questions</h2>
+              <details class="contact-faq-item">
+                <summary>How can I become a member of NAOS?<span aria-hidden="true"></span></summary>
+                <p>Review the eligibility and requirements, then complete the membership application on the <a href="join.html#membership-form">Join Us page</a>. Contact us if you need help with the process.</p>
+              </details>
+              <details class="contact-faq-item">
+                <summary>How can I ask about NAOS services?<span aria-hidden="true"></span></summary>
+                <p>Explore the <a href="services.html">services page</a> and use the enquiry link for the service you are interested in. It opens this contact form with the topic selected.</p>
+              </details>
+              <details class="contact-faq-item">
+                <summary>Can I volunteer with NAOS?<span aria-hidden="true"></span></summary>
+                <p>Yes. Submit your interest through the <a href="join.html#volunteer-form">volunteer form</a>. Opportunities and availability may vary, so confirm current details with the team.</p>
+              </details>
+              <details class="contact-faq-item">
+                <summary>Where can I find events and programme updates?<span aria-hidden="true"></span></summary>
+                <p>Visit <a href="events.html">Events &amp; Updates</a> for current listings. Confirm dates and participation details with NAOS before making plans.</p>
+              </details>
+              <details class="contact-faq-item">
+                <summary>What should I include in my message?<span aria-hidden="true"></span></summary>
+                <p>Use a clear subject and briefly explain your question. Include your institution or community when relevant, but do not send passwords, identity documents, financial records, or sensitive medical details.</p>
+              </details>
+              <details class="contact-faq-item">
+                <summary>How soon will I receive a reply?<span aria-hidden="true"></span></summary>
+                <p>Response times vary. Provide a working email address and check your spam folder if you are expecting a reply. For time-sensitive matters, use an appropriate direct contact rather than relying on this form.</p>
+              </details>
+              <details class="contact-faq-item">
+                <summary>Where is the NAOS Secretariat located?<span aria-hidden="true"></span></summary>
+                <p>Our association is based in Ogbaru, Anambra State, Nigeria. Contact us for current office hours before visiting.</p>
+              </details>
+              <details class="contact-faq-item">
+                <summary>Is this form for emergencies or clinical support?<span aria-hidden="true"></span></summary>
+                <p>No. The contact form is not monitored as an emergency service and NAOS does not provide emergency or clinical care. Contact local emergency services or a qualified provider for urgent help.</p>
+              </details>
+            </section>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+  <div id="contactNoticeModal" class="contact-notice-overlay" role="dialog" aria-modal="true"
+    aria-labelledby="noticeModalTitle" hidden>
+    <div class="contact-notice-box">
+      <button type="button" class="contact-notice-close" id="closeNoticeModal" aria-label="Close popup">×</button>
+      <h3 id="noticeModalTitle">Message Received</h3>
+      <p>
+        We have received your message, but because our database is not completely set up yet, please contact us directly
+        through Email or WhatsApp so we can respond promptly.
+      </p>
+      <div class="contact-notice-actions">
+        <a class="btn btn-primary" href="mailto:nationalassociationofogbarustu@gmail.com">Send Email</a>
+        <a class="btn" href="https://wa.me/2349076292400" target="_blank" rel="noopener noreferrer">Chat on WhatsApp</a>
+      </div>
+    </div>
+  </div>
+  <div id="naos-footer"></div>
+  <div id="google_translate_element" style="display:none;"></div>
+  <script>
+    function googleTranslateElementInit() {
+      new google.translate.TranslateElement({
+        pageLanguage: 'en',
+        includedLanguages: 'en,fr,es,ar,ig',
+        autoDisplay: false
+      }, 'google_translate_element');
+    }
+  </script>
+  <script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const form = document.getElementById('contactForm');
+      const modal = document.getElementById('contactNoticeModal');
+      const closeBtn = document.getElementById('closeNoticeModal');
+      const honeypot = document.getElementById('cWebsiteTrap');
+
+      if (!form || !modal) return;
+
+      const closeModal = () => {
+        modal.hidden = true;
+      };
+
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+
+        // Ignore spam bots that fill the hidden field
+        if (honeypot && honeypot.value.trim() !== '') return;
+
+        // Show the popup and reset the form
+        modal.hidden = false;
+        form.reset();
+      });
+
+      closeBtn?.addEventListener('click', closeModal);
+
+      modal.addEventListener('click', (e) => {
+        if (e.target === modal) closeModal();
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && !modal.hidden) closeModal();
+      });
+    });
+  </script>
+</body>
+</html>

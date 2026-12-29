@@ -1,0 +1,154 @@
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; font-size: 16px; }
+body {
+  font-family: var(--font-body);
+  color: var(--color-text-main);
+  background: var(--color-white);
+  line-height: 1.65;
+  overflow-x: hidden;
+}
+img { max-width: 100%; display: block; }
+a { color: inherit; text-decoration: none; }
+button, input, select, textarea { font-family: inherit; }
+button { cursor: pointer; }
+
+h1, h2, h3, h4 {
+  font-family: var(--font-heading);
+  color: var(--color-navy);
+  line-height: 1.22;
+  font-weight: 700;
+}
+h1 { font-size: clamp(2rem, 4vw, 3rem); }
+h2 { font-size: clamp(1.5rem, 2.8vw, 2.2rem); }
+h3 { font-size: 1.2rem; }
+
+.container { width: min(92%, var(--container-max)); margin-inline: auto; }
+.section { padding-block: 4.25rem; }
+.section-alt { background: var(--color-bg-light); }
+.section-navy { background: linear-gradient(135deg, var(--color-navy-dark) 0%, var(--color-navy) 55%, var(--color-royal) 100%); color: var(--color-white); }
+.section-navy h1, .section-navy h2, .section-navy h3 { color: var(--color-white); }
+
+.section-header { max-width: 720px; margin-bottom: 2.5rem; }
+.section-header.center { margin-inline: auto; text-align: center; }
+.section-eyebrow {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-royal);
+  background: var(--color-royal-light);
+  padding: 0.3rem 0.75rem;
+  border-radius: var(--radius-pill);
+  margin-bottom: 0.75rem;
+}
+.section-subtitle { color: var(--color-text-muted); margin-top: 0.6rem; font-size: 1.02rem; }
+
+.grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.75rem; }
+.grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.75rem; }
+.grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.35rem; }
+
+.page-banner {
+  background: linear-gradient(125deg, var(--color-navy-dark), var(--color-navy));
+  color: var(--color-white);
+  padding-block: 3.5rem;
+  border-bottom: 3px solid var(--color-gold);
+}
+.page-banner h1 { color: var(--color-white); margin-top: 0.5rem; }
+.page-banner p { color: rgba(255, 255, 255, 0.85); max-width: 680px; margin-top: 0.6rem; }
+.breadcrumbs { display: flex; gap: 0.45rem; align-items: center; font-size: 0.85rem; color: rgba(255, 255, 255, 0.75); }
+.breadcrumbs a:hover { color: var(--color-gold); }
+@media (max-width: 768px) {
+  .site-footer {
+    display: block !important;
+  }
+
+  .site-footer .footer-grid {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 1.5rem 1rem !important;
+    width: 100% !important;
+  }
+
+  /* Row 1: NAOS Logo + About (full width) */
+  .site-footer .footer-grid>div:nth-child(1) {
+    grid-column: 1 / -1 !important;
+  }
+
+  /* Row 2: Explore (left) and Get Involved (right) — side by side */
+  .site-footer .footer-grid>div:nth-child(2) {
+    grid-column: 1 / 2 !important;
+  }
+
+  .site-footer .footer-grid>div:nth-child(3) {
+    grid-column: 2 / 3 !important;
+  }
+
+  /* Row 3: Updates & Newsletter (full width) */
+  .site-footer .footer-grid>div:nth-child(4) {
+    grid-column: 1 / -1 !important;
+  }
+
+  /* Row 4: Copyright bar (full width, stacked cleanly at the bottom) */
+  .site-footer .footer-bottom {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 0.35rem !important;
+    width: 100% !important;
+    margin-top: 1.5rem !important;
+  }
+}
+@media (max-width: 768px) {
+  .site-header {
+    position: relative;
+    z-index: 1000;
+  }
+
+  /* Float the dropdown menu over the page instead of leaving white space */
+  .site-header nav,
+  .site-header .nav-links,
+  .site-header .nav-menu {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    width: 100%;
+    background: #ffffff;
+    padding: 0.75rem 1.25rem 1.25rem;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.14);
+    z-index: 1001;
+  }
+
+  /* Tighten spacing between each link */
+  .site-header nav a,
+  .site-header .nav-links a,
+  .site-header .nav-menu a {
+    display: block;
+    padding: 0.6rem 0;
+    margin: 0;
+  }
+
+  /* Align the Donate button cleanly inside the menu */
+  .site-header .btn,
+  .site-header nav a[href*="donate"] {
+    display: block;
+    width: 100%;
+    text-align: center;
+    margin-top: 0.75rem;
+  }
+}
+.site-header nav ul,
+.site-header .nav-links,
+.site-header .nav-menu {
+  list-style: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
+.site-header nav li,
+.site-header .nav-links li,
+.site-header .nav-menu li {
+  list-style: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}

@@ -1,0 +1,36 @@
+.update-detail-banner { padding-block: 2rem; background: linear-gradient(115deg, #0b573c, #0a442f 72%, #083926); color: white; }
+.update-detail-banner h1 { max-width: 850px; margin-top: 0.3rem; color: white; font-size: clamp(1.8rem, 4vw, 2.7rem); }
+.update-detail-back { display: inline-flex; margin-bottom: 0.85rem; color: rgba(255,255,255,0.88); font-size: 0.82rem; font-weight: 700; }
+.update-detail-back:hover { color: #efd267; }
+.update-detail-eyebrow { margin-bottom: 0.3rem; color: #efd267; font-size: 0.72rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; }
+.update-detail-summary { max-width: 760px; margin-top: 0.65rem; color: rgba(255,255,255,0.86); line-height: 1.65; }
+.update-detail-register { margin-top: 1rem; }
+.update-detail-main { min-height: 45vh; padding-block: 2.5rem 3.5rem; background: #f0f5f0; }
+.update-detail-feedback { padding: 1rem; border: 1px solid #d6e0d8; border-radius: 8px; background: white; color: #52635a; }
+.update-detail-content[hidden], .update-detail-feedback[hidden], .update-detail-section[hidden], .update-registration-form[hidden], .update-detail-register[hidden], .update-detail-sample-notice[hidden] { display: none; }
+.update-detail-sample-notice { margin-bottom: 1rem; padding: 0.8rem 1rem; border: 1px solid #d5bd71; border-radius: 8px; background: #fff8df; color: #72580c; font-size: 0.82rem; font-weight: 700;}
+.update-detail-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(230px, 310px); align-items: start; gap: 1.5rem; }
+.update-detail-primary, .update-detail-sidebar { min-width: 0; }
+.update-detail-cover { display: block; width: 100%; max-height: 480px; aspect-ratio: 16 / 9; margin-bottom: 1.25rem; border-radius: 10px; background: #dce8df; object-fit: cover; }
+.update-detail-section, .update-detail-sidebar, .update-registration-form { margin-bottom: 1rem; padding: 1.3rem; border: 1px solid #dfe7e0; border-radius: 9px; background: white; box-shadow: 0 3px 12px rgba(10,52,35,0.045); }
+.update-detail-section h2, .update-detail-sidebar h2, .update-registration-form h2 { margin-bottom: 0.55rem; color: #10251c; font-size: 1.15rem; }
+.update-detail-section p, .update-registration-form > p, .update-detail-category { color: #4c5d53; font-size: 0.9rem; line-height: 1.7; white-space: pre-line; }
+.update-detail-article-body { padding: clamp(1.2rem, 4vw, 2.25rem); }
+.update-detail-article-body p { font-size: 1rem; }
+.update-detail-facts { display: grid; gap: 0.7rem; margin-block: 0.8rem 1rem; }
+.update-detail-fact { padding-bottom: 0.65rem; border-bottom: 1px solid #e6ece7; }
+.update-detail-fact:last-child { padding-bottom: 0; border-bottom: 0; }
+.update-detail-fact dt { color: #69786e; font-size: 0.72rem; font-weight: 700; }
+.update-detail-fact dd { margin-top: 0.15rem; color: #203d2c; font-size: 0.85rem; font-weight: 600; }
+.update-registration-form .form-group { margin-top: 0.8rem; }
+.update-registration-form .form-hint { margin-top: 0.6rem; color: #52635a; }
+.update-detail-news-layout { grid-template-columns: minmax(0, 1fr) minmax(210px, 260px); }
+.update-detail-news-layout .update-detail-cover { max-height: none; }
+.update-detail-page .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; clip-path: inset(50%); }
+
+@media (max-width: 760px) {
+  .update-detail-main { padding-block: 1.5rem 2.5rem; }
+  .update-detail-layout, .update-detail-news-layout { grid-template-columns: 1fr; gap: 0.5rem; }
+  .update-detail-sidebar { order: -1; }
+  .update-detail-cover { margin-bottom: 0.8rem; }
+}

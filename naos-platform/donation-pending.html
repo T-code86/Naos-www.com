@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Bank transfer receipt submitted for review." />
+  <title>Donation Pending Verification – NAOS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/variables.css" />
+  <link rel="stylesheet" href="css/global.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body>
+  <div id="naos-announcement"></div>
+  <div id="naos-header"></div>
+  
+      <main class="section"><div class="container" style="max-width:640px;"><div class="card" style="padding:2rem;text-align:center;"><span class="badge badge-warning" style="margin-inline:auto;">⏳ Pending Verification</span><h1 style="margin-top:0.65rem;">Transfer Receipt Submitted</h1><p style="color:var(--color-text-muted);margin-block:0.65rem 1.25rem;">Your transfer receipt has been submitted and is awaiting verification by an authorised NAOS finance administrator. Pending transfers are not included in confirmed totals until reconciled.</p><p><strong>Reference:</strong> <span id="pendRef">—</span></p><div style="margin-top:1.25rem;"><a href="index.html" class="btn btn-primary">Return Home</a></div></div></div></main>
+    
+  <div id="naos-footer"></div>
+  <script type="module">
+    import { initLayout } from './js/components/layout.js';
+    await initLayout();
+    
+      document.getElementById('pendRef').textContent = new URLSearchParams(window.location.search).get('ref') || 'Pending';
+    
+  </script>
+</body>
+</html>

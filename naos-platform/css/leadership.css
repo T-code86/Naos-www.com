@@ -1,0 +1,694 @@
+.leadership-page {
+  --leadership-green: #0c4b36;
+  --leadership-green-dark: #082f24;
+  --leadership-ink: #10251c;
+  --leadership-muted: #52635a;
+  --leadership-gold: #d6ad36;
+}
+
+.leadership-page .leadership-hero {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  background:
+    radial-gradient(ellipse at 87% 120%, transparent 0 17%, rgba(3, 35, 25, 0.3) 17.2% 17.4%, transparent 17.6% 25%, rgba(3, 35, 25, 0.24) 25.2% 25.4%, transparent 25.6%),
+    radial-gradient(ellipse at 9% -14%, transparent 0 13%, rgba(3, 35, 25, 0.25) 13.2% 13.4%, transparent 13.6% 22%, rgba(3, 35, 25, 0.2) 22.2% 22.4%, transparent 22.6%),
+    linear-gradient(115deg, #0b573c, #0a442f 72%, #083926);
+  color: #fff;
+}
+
+.leadership-page .leadership-hero-inner {
+  padding-block: 1.15rem 2rem;
+  text-align: center;
+}
+
+.leadership-page .leadership-breadcrumbs {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  margin-bottom: 0.75rem;
+  color: rgba(255, 255, 255, 0.72);
+  font-size: 0.75rem;
+}
+
+.leadership-page .leadership-breadcrumbs a {
+  color: #f0d26c;
+}
+
+.leadership-page .leadership-breadcrumbs a:hover {
+  color: #fff;
+}
+
+.leadership-page .leadership-hero h1 {
+  color: #fff;
+  font-size: clamp(2.2rem, 4vw, 3.1rem);
+}
+
+.leadership-page .leadership-hero p {
+  max-width: 700px;
+  margin: 0.55rem auto 0;
+  color: rgba(255, 255, 255, 0.86);
+  font-size: 0.9rem;
+}
+
+.leadership-page .leadership-roster {
+  padding-block: 2rem 3.1rem;
+  background: #f8faf7;
+}
+
+.leadership-page .leadership-feedback {
+  margin-bottom: 1rem;
+  color: var(--leadership-muted);
+  font-size: 0.88rem;
+  text-align: center;
+}
+
+.leadership-page .leadership-feedback[hidden],
+.leadership-page .leadership-group[hidden],
+.leadership-page .leadership-empty[hidden] {
+  display: none;
+}
+
+.leadership-page .leadership-group+.leadership-group {
+  margin-top: 2.5rem;
+}
+
+.leadership-page .leadership-group-heading {
+  margin-bottom: 1.15rem;
+  text-align: center;
+}
+
+.leadership-page .leadership-eyebrow {
+  display: block;
+  margin-bottom: 0.3rem;
+  color: #52635a;
+  font-size: 0.66rem;
+  font-weight: 800;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+
+.leadership-page .leadership-group-heading h2 {
+  color: var(--leadership-ink);
+  font-size: clamp(1.25rem, 2.4vw, 1.65rem);
+}
+
+.leadership-page .leadership-group-heading h2 span {
+  white-space: nowrap;
+}
+
+.leadership-page .leadership-group-heading::after {
+  display: block;
+  width: 42px;
+  height: 2px;
+  margin: 0.55rem auto 0;
+  background: var(--leadership-gold);
+  content: "";
+}
+
+.leadership-page .leadership-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-items: stretch;
+  gap: 1.1rem;
+}
+
+.leadership-page .leadership-grid-executive {
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+}
+
+.leadership-page .leadership-grid-executive .leadership-card:nth-child(-n + 3) {
+  grid-column: span 4;
+}
+
+.leadership-page .leadership-grid-executive .leadership-card:nth-child(n + 4) {
+  grid-column: span 3;
+}
+
+.leadership-page .leadership-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid #dfe7e0;
+  border-radius: 9px;
+  background: #fff;
+  box-shadow: 0 3px 12px rgba(10, 52, 35, 0.055);
+  transition: transform var(--transition-base), box-shadow var(--transition-base), border-color var(--transition-base);
+}
+
+.leadership-page .leadership-card:hover {
+  transform: translateY(-3px);
+  border-color: #d6c16b;
+  box-shadow: 0 10px 24px rgba(10, 52, 35, 0.11);
+}
+
+.leadership-page .leadership-grid-executive .leadership-card {
+  border-color: #cdb45b;
+}
+
+.leadership-page .leadership-card-photo {
+  width: 100%;
+  aspect-ratio: 1.22;
+  background: #e6ede7;
+  object-fit: cover;
+  object-position: center 40%;
+}
+
+.leadership-page .leadership-grid-executive .leadership-card:first-child .leadership-card-photo {
+  object-position: top;
+}
+
+.leadership-page .leadership-grid-executive .leadership-card:nth-child(4) .leadership-card-photo,
+.leadership-page .leadership-grid-executive .leadership-card:nth-child(8) .leadership-card-photo {
+  object-position: center 20%;
+}
+
+.leadership-page [data-leadership-group="regional"] .leadership-card:nth-child(2) .leadership-card-photo{
+  object-position: top; 
+
+}
+
+
+.leadership-page .leadership-grid-executive .leadership-card:nth-child(-n + 3) .leadership-card-photo {
+  aspect-ratio: 1.48;
+}
+
+.leadership-page .leadership-card-body {
+  display: flex;
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 145px;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.42rem;
+  padding: 0.85rem 0.9rem 0.95rem;
+}
+
+.leadership-page .leadership-position {
+  display: inline-flex;
+  max-width: 100%;
+  padding: 0.17rem 0.5rem;
+  border-radius: 99px;
+  background: #f6ecc8;
+  color: #71550e;
+  font-size: 0.62rem;
+  font-weight: 800;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+.leadership-page .leadership-card h3 {
+  color: var(--leadership-ink);
+  font-size: 0.93rem;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+.leadership-page .leadership-card-bio {
+  display: -webkit-box;
+  overflow: hidden;
+  color: #4c5d53;
+  font-size: 0.73rem;
+  line-height: 1.48;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+}
+
+.leadership-page .leadership-card-facts {
+  color: #637168;
+  font-size: 0.67rem;
+  line-height: 1.45;
+}
+
+.leadership-page .leadership-social {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+  margin-top: auto;
+  padding-top: 0.2rem;
+}
+
+.leadership-page .leadership-social a {
+  display: inline-flex;
+  min-width: 27px;
+  min-height: 25px;
+  align-items: center;
+  justify-content: center;
+  padding-inline: 0.35rem;
+  border: 1px solid #d9e3db;
+  border-radius: 99px;
+  color: #315a42;
+  font-size: 0.61rem;
+  font-weight: 700;
+}
+
+.leadership-page .leadership-social a:hover {
+  border-color: var(--leadership-green);
+  background: var(--leadership-green);
+  color: #fff;
+}
+
+.leadership-page .leadership-social a:focus-visible,
+.leadership-page .leadership-breadcrumbs a:focus-visible {
+  outline: 3px solid var(--leadership-gold);
+  outline-offset: 3px;
+}
+
+.leadership-page .leadership-group-advisory {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(1.35rem, 3.5vw, 2.5rem);
+  border: 1px solid rgba(214, 173, 54, 0.55);
+  border-radius: 20px;
+  background:
+    radial-gradient(ellipse at 100% 0%, rgba(214, 173, 54, 0.19), transparent 38%),
+    linear-gradient(135deg, #0b4935, #082f24);
+  box-shadow: 0 18px 42px rgba(8, 47, 36, 0.14);
+}
+
+.leadership-page .leadership-group-advisory .leadership-group-heading {
+  margin-bottom: 1.65rem;
+}
+
+.leadership-page .leadership-group-advisory .leadership-eyebrow {
+  color: #e9ca5e;
+}
+
+.leadership-page .leadership-group-advisory .leadership-group-heading h2 {
+  color: #fff;
+  font-size: clamp(1.55rem, 3vw, 2.15rem);
+}
+
+.leadership-page .leadership-group-advisory .leadership-group-heading::after {
+  width: 64px;
+  height: 3px;
+}
+
+.leadership-page .leadership-grid-advisory {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.15rem;
+}
+
+.leadership-page .leadership-card-advisory {
+  display: grid;
+  grid-template-columns: minmax(115px, 0.78fr) minmax(0, 1.4fr);
+  align-items: stretch;
+  gap: 1rem;
+  min-height: 190px;
+  border: 1px solid rgba(214, 173, 54, 0.68);
+  border-radius: 13px;
+  padding: 0.85rem;
+  background: linear-gradient(145deg, #fff, #f8f5e9);
+}
+
+.leadership-page .leadership-card-advisory .leadership-card-photo {
+  width: 100%;
+  height: 100%;
+  min-height: 170px;
+  aspect-ratio: 0.9;
+  border-radius: 8px;
+}
+
+.leadership-page .leadership-card-advisory .leadership-card-body {
+  min-height: 0;
+  justify-content: center;
+  gap: 0.55rem;
+  padding: 0.35rem 0.2rem;
+}
+
+.leadership-page .leadership-card-advisory .leadership-position {
+  background: #e7d28d;
+}
+
+.leadership-page .leadership-card-advisory h3 {
+  font-size: clamp(1.05rem, 1.5vw, 1.3rem);
+}
+
+.leadership-page .leadership-card-advisory .leadership-card-bio {
+  display: block;
+  -webkit-line-clamp: unset;
+}
+
+.leadership-page .leadership-card-advisory .leadership-card-facts {
+  display: block;
+  color: #315a42;
+  font-size: 0.76rem;
+  font-weight: 700;
+}
+
+.leadership-page .leadership-card-placeholder {
+  border-style: dashed;
+  box-shadow: none;
+}
+
+.leadership-page .leadership-card-placeholder:hover {
+  transform: none;
+  border-color: #cdb45b;
+  box-shadow: none;
+}
+
+.leadership-page .leadership-card-placeholder .leadership-card-photo {
+  object-fit: cover;
+  object-position: center;
+}
+
+.leadership-page .leadership-anchor-target {
+  display: block;
+  position: relative;
+  top: -6rem;
+  height: 0;
+}
+
+.leadership-page .leadership-empty {
+  max-width: 620px;
+  margin: 1rem auto 0;
+  padding: 1.25rem;
+  border: 1px dashed #bdcfc1;
+  border-radius: 8px;
+  color: var(--leadership-muted);
+  font-size: 0.88rem;
+  text-align: center;
+}
+
+.leadership-page .leadership-cta {
+  padding-block: 2.25rem;
+  background: radial-gradient(ellipse at 100% 100%, rgba(214, 173, 54, 0.42), transparent 34%), linear-gradient(115deg, #082f24, #0c553b);
+  color: #fff;
+}
+
+.leadership-page .leadership-cta-inner {
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  gap: 0.7rem;
+  text-align: center;
+}
+
+.leadership-page .leadership-cta-eyebrow {
+  display: block;
+  margin-bottom: 0.35rem;
+  color: #e9ca5e;
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.leadership-page .leadership-cta h2 {
+  color: #fff;
+  font-size: clamp(1.35rem, 2.5vw, 1.9rem);
+}
+
+.leadership-page .leadership-cta-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.6rem;
+}
+
+@media (max-width: 1000px) {
+  .leadership-page .leadership-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .leadership-page .leadership-grid-executive {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+
+  .leadership-page .leadership-grid-executive .leadership-card:nth-child(-n + 3) {
+    grid-column: span 2;
+  }
+
+  .leadership-page .leadership-grid-executive .leadership-card:nth-child(n + 4) {
+    grid-column: span 3;
+  }
+
+  .leadership-page .leadership-grid-advisory {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 720px) {
+  .leadership-page .leadership-hero-inner {
+    padding-block: 1.2rem 1.65rem;
+  }
+
+  .leadership-page .leadership-hero h1 {
+    font-size: clamp(1.8rem, 7.8vw, 2.45rem);
+  }
+
+  .leadership-page .leadership-roster {
+    padding-block: 1.5rem 2.25rem;
+  }
+
+  .leadership-page .leadership-group+.leadership-group {
+    margin-top: 2.1rem;
+  }
+
+  .leadership-page .leadership-group-heading {
+    margin: 0 auto 1rem;
+    padding-inline: 0.25rem;
+  }
+
+  /* Executive & Regional: balanced 2-column vertical cards */
+  .leadership-page [data-leadership-group="executive"] [data-leadership-grid],
+  .leadership-page [data-leadership-group="regional"] [data-leadership-grid],
+  .leadership-page .leadership-grid-executive {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.85rem;
+  }
+
+  .leadership-page [data-leadership-group="executive"] .leadership-card,
+  .leadership-page [data-leadership-group="regional"] .leadership-card,
+  .leadership-page .leadership-grid-executive .leadership-card {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    height: 100%;
+    overflow: hidden;
+  }
+
+  .leadership-page [data-leadership-group="executive"] .leadership-card:nth-child(n),
+  .leadership-page [data-leadership-group="regional"] .leadership-card:nth-child(n),
+  .leadership-page .leadership-grid-executive .leadership-card:nth-child(n) {
+    grid-column: span 1;
+  }
+
+  /* Taller portrait photo frame — stops head cropping on every card */
+  .leadership-page [data-leadership-group="executive"] .leadership-card-photo,
+  .leadership-page [data-leadership-group="regional"] .leadership-card-photo,
+  .leadership-page .leadership-grid-executive .leadership-card-photo,
+  .leadership-page .leadership-card-photo,
+  .leadership-page .leadership-card-placeholder .leadership-card-photo {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 5 / 4;
+    object-fit: cover;
+    object-position: center top;
+    display: block;
+  }
+    .leadership-page [data-leadership-group="executive"] .leadership-card:nth-child(2) .leadership-card-photo {
+      object-position: center 80% !important;
+    }
+  
+    /* Push down Edigbue Christopher (card 3) so his full face shows */
+    .leadership-page [data-leadership-group="executive"] .leadership-card:nth-child(3) .leadership-card-photo {
+      object-position: center 75% !important;
+    }
+   
+    .leadership-page [data-leadership-group="executive"] .leadership-card:nth-child(5) .leadership-card-photo {
+      object-position: center 50% !important;
+    }
+    .leadership-page [data-leadership-group="executive"] .leadership-card:nth-child(6) .leadership-card-photo {
+      object-position: center 50% !important;
+    }
+    .leadership-page [data-leadership-group="executive"] .leadership-card:nth-child(7) .leadership-card-photo {
+      object-position: center 50% !important;
+    }
+    .leadership-page [data-leadership-group="executive"] .leadership-card:nth-child(9) .leadership-card-photo {
+      object-position: center 50% !important;
+    }
+  .leadership-page [data-leadership-group="executive"] .leadership-card-body,
+  .leadership-page [data-leadership-group="regional"] .leadership-card-body,
+  .leadership-page .leadership-grid-executive .leadership-card-body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    padding: 0.75rem;
+  }
+@media (max-width: 720px) {
+
+  /* Sub-Committee in a clean 2-column circle grid */
+  .leadership-page [data-leadership-group="committee"] [data-leadership-grid] {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.25rem 0.9rem;
+    align-items: start;
+  }
+
+  .leadership-page [data-leadership-group="committee"] .leadership-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    background: transparent;
+    border: 0;
+    box-shadow: none;
+    padding: 0.25rem;
+    min-width: 0;
+  }
+
+  .leadership-page [data-leadership-group="committee"] .leadership-card-photo {
+    width: 116px;
+    height: 116px;
+    aspect-ratio: 1 / 1;
+    border-radius: 50%;
+    object-fit: cover;
+    object-position: center 35%;
+    flex: 0 0 auto;
+  }
+
+  .leadership-page [data-leadership-group="committee"] .leadership-card-body {
+    padding: 0.6rem 0.2rem 0;
+    background: transparent;
+  }
+}
+
+/* Per-card portrait framing tweaks for the sub-committee circles */
+.leadership-page [data-leadership-group="committee"] .leadership-card:nth-child(2) .leadership-card-photo {
+  object-position: center 75%;
+}
+
+.leadership-page [data-leadership-group="committee"] .leadership-card:nth-child(3) .leadership-card-photo {
+  object-position: center 65%;
+}
+ 
+     /* Keep all Regional images balanced */
+     .leadership-page [data-leadership-group="regional"] .leadership-card-photo {
+       object-fit: cover !important;
+       object-position: center center !important;
+     }
+  
+     /* Ossaji Amarachi Cecilia (Card 1) — shift down so full face shows */
+     .leadership-page [data-leadership-group="regional"] .leadership-card:nth-child(1) .leadership-card-photo {
+       object-position: center 30% !important;
+     }
+  
+     /* Iloha Chidimma Happiness (Card 2) — shift down so full face shows */
+     .leadership-page [data-leadership-group="regional"] .leadership-card:nth-child(2) .leadership-card-photo {
+       object-position: center 60% !important;
+     }
+   
+  .leadership-page [data-leadership-group="committee"] .leadership-card-body {
+    min-height: 0;
+    background: transparent;
+    padding: 0.6rem 0.15rem 0;
+  }
+
+  .leadership-page .leadership-position {
+    font-size: 0.68rem;
+  }
+
+  .leadership-page .leadership-card h3 {
+    font-size: 0.98rem;
+    line-height: 1.25;
+  }
+
+  .leadership-page .leadership-card-bio {
+    font-size: 0.8rem;
+    line-height: 1.4;
+  }
+
+  .leadership-page .leadership-card-facts {
+    font-size: 0.75rem;
+    overflow-wrap: anywhere;
+    margin-top: auto;
+  }
+
+  /* Advisory / Patrons */
+  .leadership-page .leadership-grid-advisory {
+    grid-template-columns: 1fr;
+    gap: 0.85rem;
+  }
+
+  .leadership-page .leadership-group-advisory {
+    padding: 1.1rem;
+    border-radius: 15px;
+  }
+
+  .leadership-page .leadership-card-advisory {
+    grid-template-columns: 105px minmax(0, 1fr);
+    gap: 0.75rem;
+    min-height: 150px;
+    padding: 0.65rem;
+  }
+
+  .leadership-page .leadership-card-advisory .leadership-card-photo {
+    width: 100%;
+    height: 100%;
+    min-height: 135px;
+    aspect-ratio: 3 / 4;
+    object-fit: cover;
+    object-position: center top;
+  }
+
+  .leadership-page .leadership-cta {
+    padding-block: 1.8rem;
+  }
+
+  .leadership-page .leadership-cta-actions {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .leadership-page .leadership-cta-actions .btn {
+    flex: 1 1 140px;
+  }
+}
+
+@media (max-width: 460px) {
+  .leadership-page .leadership-breadcrumbs {
+    flex-wrap: wrap;
+    row-gap: 0.25rem;
+    font-size: 0.7rem;
+  }
+
+  .leadership-page .leadership-hero p {
+    max-width: 34rem;
+    font-size: 0.85rem;
+  }
+
+  .leadership-page [data-leadership-group="executive"] [data-leadership-grid],
+  .leadership-page [data-leadership-group="regional"] [data-leadership-grid],
+  .leadership-page .leadership-grid-executive {
+    grid-template-columns: repeat(1, minmax(0, 1fr));
+    gap: 0.65rem;
+  }
+
+  .leadership-page [data-leadership-group="executive"] .leadership-card-body,
+  .leadership-page [data-leadership-group="regional"] .leadership-card-body,
+  .leadership-page .leadership-grid-executive .leadership-card-body {
+    padding: 0.6rem;
+  }
+
+  .leadership-page [data-leadership-group="committee"] .leadership-card-photo {
+    width: 90px;
+    height: 90px;
+  }
+
+  .leadership-page .leadership-group-heading h2 span {
+    white-space: normal;
+  }
+
+  .leadership-page .leadership-group-advisory {
+    padding: 0.9rem;
+  }
+
+  .leadership-page .leadership-card-advisory {
+    grid-template-columns: 88px minmax(0, 1fr);
+  }
+}

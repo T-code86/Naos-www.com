@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Explore NAOS events, student programmes, and news from the Ogbaru student community." />
+  <title>Events &amp; Updates – NAOS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/variables.css" />
+  <link rel="stylesheet" href="css/global.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+  <link rel="stylesheet" href="css/events-hub.css" />
+</head>
+<body>
+  <div id="naos-announcement"></div>
+  <div id="naos-header"></div>
+
+  <main class="events-hub">
+    <section class="events-hub-hero">
+      <div class="container events-hub-hero-inner">
+        <span class="events-hub-eyebrow">National Association of Ogbaru Students</span>
+        <h1>Events, Programmes &amp; News</h1>
+        <p>Find upcoming activities, student opportunities, and stories from the NAOS community.</p>
+        <nav class="events-hub-section-nav" aria-label="Explore events and updates">
+          <a href="#events-section">Events</a>
+          <a href="#programmes-section">Programmes</a>
+          <a href="#news-section">News &amp; Insights</a>
+        </nav>
+      </div>
+    </section>
+
+    <section class="hub-section hub-events-section" id="events-section" aria-labelledby="events-section-title">
+      <div class="container">
+        <div class="hub-section-heading">
+          <div>
+            <span class="hub-kicker">Gather, learn, connect</span>
+            <h2 id="events-section-title">Events &amp; Activities</h2>
+          </div>
+          <p>Discover upcoming gatherings and revisit past event highlights.</p>
+        </div>
+        <div class="hub-toolbar">
+          <label class="hub-search">
+            <span class="sr-only">Search events</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 5 5"></path></svg>
+            <input id="eventSearch" type="search" placeholder="Search events" autocomplete="off" />
+          </label>
+          <div class="hub-filter-buttons" role="group" aria-label="Filter events">
+            <button type="button" data-event-view="upcoming">Upcoming Events</button>
+            <button type="button" data-event-view="past">Past Events</button>
+            <button type="button" data-event-view="all" class="is-active" aria-pressed="true">All Events</button>
+          </div>
+        </div>
+        <p class="hub-result-count" id="eventsResultCount" role="status" aria-live="polite"></p>
+        <p class="hub-feedback" id="eventsFeedback" role="status" aria-live="polite" hidden></p>
+        <div class="event-featured" id="featuredEvent" hidden></div>
+        <div class="event-groups">
+          <section class="event-group" id="upcomingEventsGroup" aria-labelledby="upcoming-events-title">
+            <h3 id="upcoming-events-title">Upcoming Events</h3>
+            <div class="hub-card-grid" id="upcomingEventsGrid"></div>
+          </section>
+          <section class="event-group" id="pastEventsGroup" aria-labelledby="past-events-title">
+            <h3 id="past-events-title">Past Events</h3>
+            <div class="hub-card-grid" id="pastEventsGrid"></div>
+          </section>
+        </div>
+      </div>
+    </section>
+
+    <section class="hub-section hub-programmes-section" id="programmes-section" aria-labelledby="programmes-section-title">
+      <div class="container">
+        <div class="hub-section-heading">
+          <div>
+            <span class="hub-kicker">Learn and grow</span>
+            <h2 id="programmes-section-title">Student Programmes</h2>
+          </div>
+          <p>Explore ongoing initiatives and upcoming opportunities for students.</p>
+        </div>
+        <div class="hub-toolbar hub-programme-toolbar">
+          <p class="hub-result-count" id="programmesResultCount" role="status" aria-live="polite"></p>
+          <div class="hub-filter-buttons" role="group" aria-label="Filter programmes">
+            <button type="button" data-programme-status="all" class="is-active" aria-pressed="true">All Programmes</button>
+            <button type="button" data-programme-status="ongoing">Ongoing</button>
+            <button type="button" data-programme-status="upcoming">Upcoming</button>
+            <button type="button" data-programme-status="completed">Completed</button>
+          </div>
+        </div>
+        <p class="hub-feedback" id="programmesFeedback" role="status" aria-live="polite" hidden></p>
+        <div class="hub-card-grid" id="programmesGrid" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section class="hub-section hub-news-section" id="news-section" aria-labelledby="news-section-title">
+      <div class="container">
+        <div class="hub-section-heading">
+          <div>
+            <span class="hub-kicker">From the NAOS community</span>
+            <h2 id="news-section-title">News &amp; Insights</h2>
+          </div>
+          <p>Read official announcements, student stories, and community updates.</p>
+        </div>
+        <label class="hub-search hub-news-search">
+          <span class="sr-only">Search news and insights</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 5 5"></path></svg>
+          <input id="newsSearch" type="search" placeholder="Search news and insights" autocomplete="off" />
+        </label>
+        <p class="hub-result-count" id="newsResultCount" role="status" aria-live="polite"></p>
+        <p class="hub-feedback" id="newsFeedback" role="status" aria-live="polite" hidden></p>
+        <div class="news-featured" id="featuredNews" hidden></div>
+        <div class="hub-card-grid" id="newsGrid" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section class="events-hub-cta">
+      <div class="container events-hub-cta-inner">
+        <div>
+          <span class="events-hub-cta-eyebrow">Stay involved</span>
+          <h2>Have an opportunity or community story to share?</h2>
+          <p>Contact NAOS to discuss events, programmes, and news submissions.</p>
+        </div>
+        <a class="btn btn-gold" href="contact.html">Contact NAOS <span aria-hidden="true">→</span></a>
+      </div>
+    </section>
+  </main>
+
+  <div id="naos-footer"></div>
+  <script type="module">
+    import { initLayout } from './js/components/layout.js';
+    import { initEventsHub } from './js/pages/events-hub.js';
+    await initLayout();
+    await initEventsHub();
+  </script>
+</body>
+</html>

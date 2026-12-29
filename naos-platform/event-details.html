@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Event information, schedule, venue, and registration." />
+  <title>Event Details – NAOS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/variables.css" />
+  <link rel="stylesheet" href="css/global.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+  <link rel="stylesheet" href="css/update-details.css" />
+</head>
+<body>
+  <div id="naos-announcement"></div>
+  <div id="naos-header"></div>
+  <main class="update-detail-page">
+   
+    <section class="update-detail-banner">
+      <div class="container">
+        <a class="update-detail-back" href="events.html#events-section">← All Events</a>
+        <p class="update-detail-eyebrow" id="updateDetailEyebrow">Event details</p>
+        <h1 id="updateDetailTitle">Loading event…</h1>
+        <p class="update-detail-summary" id="updateDetailSummary"></p>
+        <a class="btn btn-gold update-detail-register" id="updateRegistrationCta" href="#updateRegistrationForm" hidden>Register for Event</a>
+      </div>
+    </section>
+    <section class="update-detail-main">
+      <div class="container">
+        <p class="update-detail-feedback" id="updateDetailFeedback" role="status" aria-live="polite">Loading event details…</p>
+        <article class="update-detail-content" id="updateDetailContent" hidden>
+          <p class="update-detail-sample-notice" id="updateDetailSampleNotice" hidden>Sample example only — this is not a published NAOS event.</p>
+          <div class="update-detail-layout">
+            <div class="update-detail-primary">
+              <img class="update-detail-cover" id="updateDetailImage" alt=""
+                onerror="this.onerror=null;this.src='./assets/images/gemini-svg.svg';" />
+              <section class="update-detail-section" id="updateDetailDescriptionSection" hidden><h2>About this event</h2><p data-detail-content></p></section>
+              <section class="update-detail-section" id="updateDetailScheduleSection" hidden><h2>Schedule</h2><p data-detail-content></p></section>
+              <section class="update-detail-section" id="updateDetailDirectionsSection" hidden><h2>Directions</h2><p data-detail-content></p></section>
+              <section class="update-detail-section" id="updateDetailSpeakersSection" hidden><h2>Speakers &amp; Organisers</h2><p data-detail-content></p></section>
+              <section class="update-detail-section" id="updateDetailHighlightsSection" hidden><h2>Highlights</h2><p data-detail-content></p></section>
+              <form class="update-registration-form" id="updateRegistrationForm" hidden>
+                <h2>Event Registration</h2>
+                <p>Preview only: registration submissions are not currently connected.</p>
+                <div class="form-group"><label class="form-label" for="registrationName">Full Name *</label><input id="registrationName" type="text" class="form-control" required /></div>
+                <div class="form-group"><label class="form-label" for="registrationEmail">Email *</label><input id="registrationEmail" type="email" class="form-control" required /></div>
+                <div class="form-group"><label class="form-label" for="registrationPhone">Phone *</label><input id="registrationPhone" type="tel" class="form-control" required /></div>
+                <button type="submit" class="btn btn-primary">Register</button>
+                <p id="updateRegistrationFeedback" class="form-hint" role="status" aria-live="polite"></p>
+              </form>
+            </div>
+            <aside class="update-detail-sidebar">
+              <h2>Event at a glance</h2>
+              <dl class="update-detail-facts" id="updateDetailFacts"></dl>
+              <a class="btn btn-outline btn-sm" href="events.html#events-section">Browse all events</a>
+            </aside>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+  <div id="naos-footer"></div>
+  <script type="module">
+    import { initLayout } from './js/components/layout.js';
+    import { initUpdateDetailsPage } from './js/pages/update-details.js';
+    import { getSupabaseClient } from './js/supabase-client.js';
+
+    await initLayout();
+    await initUpdateDetailsPage('event');
+
+    const form = document.getElementById('updateRegistrationForm');
+    form?.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const feedback = document.getElementById('updateRegistrationFeedback');
+      const submitBtn = form.querySelector('button[type="submit"]');
+
+      feedback.textContent = 'Submitting registration...';
+      feedback.style.color = 'var(--gold-color)';
+      submitBtn.disabled = true;
+
+      try {
+        const supabase = getSupabaseClient();
+        if (!supabase) throw new Error('Database connection not configured.');
+
+        const registrationData = {
+          full_name: document.getElementById('registrationName').value,
+          email: document.getElementById('registrationEmail').value,
+          phone: document.getElementById('registrationPhone').value,
+          event_slug: new URLSearchParams(window.location.search).get('slug'),
+          created_at: new Date().toISOString()
+        };
+
+        const { error } = await supabase.from('registrations').insert([registrationData]);
+        if (error) throw error;
+
+        feedback.textContent = 'Success! Your registration has been submitted.';
+        feedback.style.color = 'green';
+        form.reset();
+      } catch (err) {
+        console.error('Registration error:', err);
+        feedback.textContent = `Error: ${err.message}`;
+        feedback.style.color = 'red';
+      } finally {
+        submitBtn.disabled = false;
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Read the full NAOS news article." />
+  <title>News &amp; Insights – NAOS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/variables.css" />
+  <link rel="stylesheet" href="css/global.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+  <link rel="stylesheet" href="css/update-details.css" />
+</head>
+<body>
+  <div id="naos-announcement"></div>
+  <div id="naos-header"></div>
+  <main class="update-detail-page">
+    <section class="update-detail-banner">
+      <div class="container">
+        <a class="update-detail-back" href="events.html#news-section">← All News</a>
+        <p class="update-detail-eyebrow" id="updateDetailEyebrow"></p>
+        <h1 id="updateDetailTitle">Loading article…</h1>
+        <p class="update-detail-summary" id="updateDetailSummary"></p>
+      </div>
+    </section>
+    <section class="update-detail-main">
+      <div class="container">
+        <p class="update-detail-feedback" id="updateDetailFeedback" role="status" aria-live="polite">Loading article…</p>
+        <article class="update-detail-content" id="updateDetailContent" hidden>
+          <p class="update-detail-sample-notice" id="updateDetailSampleNotice" hidden>Sample example only — this is not a published NAOS article.</p>
+          <div class="update-detail-layout update-detail-news-layout">
+            <div class="update-detail-primary">
+              <img class="update-detail-cover" id="updateDetailImage" alt="" />
+              <section class="update-detail-section update-detail-article-body" id="updateDetailDescriptionSection" hidden><h2 class="sr-only">Article</h2><p data-detail-content></p></section>
+            </div>
+            <aside class="update-detail-sidebar">
+              <h2>Article information</h2>
+              <p class="update-detail-category" id="updateDetailCategory"></p>
+              <dl class="update-detail-facts" id="updateDetailFacts"></dl>
+              <a class="btn btn-outline btn-sm" href="events.html#news-section">Browse all news</a>
+            </aside>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+  <div id="naos-footer"></div>
+  <script type="module">
+    import { initLayout } from './js/components/layout.js';
+    import { initUpdateDetailsPage } from './js/pages/update-details.js';
+    await initLayout();
+    await initUpdateDetailsPage('news');
+  </script>
+</body>
+</html>
