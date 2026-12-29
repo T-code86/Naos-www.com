@@ -1,4 +1,4 @@
-import { SAMPLE_EVENTS, SAMPLE_NEWS, SAMPLE_PROGRAMMES } from '/naos-platform/js/data/sample-updates.js';
+import { SAMPLE_EVENTS, SAMPLE_NEWS, SAMPLE_PROGRAMMES } from '../data/sample-updates.js';
 const IMAGE_FALLBACK = 'assets/images/gemini-svg.svg';
 
 function escapeHtml(value) {

@@ -125,11 +125,11 @@
 }
   /* Card 1: Impact & Initiatives */
 .home-feature-impact .home-feature-art {
-  background-image: url("/naos-platform/assets/images/explore-project.jpg");
+  background-image: url("../assets/images/explore-project.jpg");
 }
 /* Card 2: Calendar & Programmes */
 .home-feature-calendar .home-feature-art {
-  background-image: url("/naos-platform/assets/images/night-show.jpg");
+  background-image: url("../assets/images/night-show.jpg");
   background-size:cover;
   object-position: center;
 }

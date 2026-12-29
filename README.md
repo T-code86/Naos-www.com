@@ -3,7 +3,7 @@
 This folder contains all phases built so far (`Phases 1–8`) for local inspection and review before final deployment (`Phase 9`).
 
 ## Quick Local View
-1. Open a terminal in `naos-platform/` and start a local static server:
+1. Open a terminal in ` ` and start a local static server:
    - Python: `python -m http.server 8080`
    - Node: `npx serve .`
 2. Open `http://localhost:8080/index.html` in your browser to browse all public pages, language switching (`en`, `fr`, `es`, `ar`, `ig`), the donation page (`donate.html`), and the admin portal (`admin/index.html`).
